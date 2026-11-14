@@ -1,7 +1,8 @@
 import { PageHeading } from "@/components/page-heading";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { business, whatsapp } from "@/lib/supabase";
-import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 export const metadata = { title: "Contact Us" };
 export default function Page() {
   return (
@@ -52,12 +53,12 @@ export default function Page() {
                   "Hello Varnikha Properties, I would like to know more.",
                 )}
               >
-                <MessageCircle />
+                <WhatsAppIcon />
                 WhatsApp<span>Start a conversation ↗</span>
               </a>
             ) : (
               <div>
-                <MessageCircle />
+                <WhatsAppIcon />
                 WhatsApp<span>Business number not yet configured</span>
               </div>
             )}

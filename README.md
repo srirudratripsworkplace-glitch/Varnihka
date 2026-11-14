@@ -1,12 +1,12 @@
 # Varnikha Properties
 
-A responsive Indian real estate website built with Next.js App Router, TypeScript, Tailwind CSS, a shadcn-style Radix/CVA button, Lucide, Framer Motion, and Supabase. The supplied navy/gold brand reference informs a responsive vector mark and serif wordmark. The original uploaded raster file was not available as a filesystem attachment; replace `Logo` in `src/components/shell.tsx` if you prefer the original image.
+A responsive Indian real estate website built with Next.js App Router, TypeScript, Tailwind CSS, a shadcn-style Radix/CVA button, Lucide, Framer Motion, and Supabase. The supplied navy/gold brand reference informs a responsive vector mark and wordmark. Manrope headings and Inter body text provide modern, darker, readable typography. The original uploaded raster file was not available as a filesystem attachment; replace `Logo` in `src/components/shell.tsx` if you prefer the original image.
 
 ## Current delivery
 
 The website includes Home, Properties, property details, Buy, Sell, About, Contact, Privacy, and Admin. Nine explicitly marked demo properties cover all seven categories. Search, filters, price sorting, browser-local saved properties, galleries, sharing, responsive navigation, conditional contact forms, image previews, and step-by-step seller intake work without credentials.
 
-**Demo mode never claims a submission was saved.** No business phone, email, WhatsApp number, achievements, or customer reviews have been invented. WhatsApp links lead to the contact page until an official number is configured. Demo properties are not verified or actually offered for sale.
+**Demo mode never claims a submission was saved.** Calls and WhatsApp use the supplied business number **7207887445** (international format +91 7207887445), with environment overrides available. Email, achievements, and customer reviews have not been invented. Demo properties are not verified or actually offered for sale. WhatsApp links open the configured conversation independently of the form backend.
 
 The live backend is implemented but needs your Supabase project and official contact configuration. Live hosted authentication, Storage uploads, and Edge Function delivery cannot be confirmed without those credentials. Database policy, approval/publication, and validation tests can run locally without credentials.
 

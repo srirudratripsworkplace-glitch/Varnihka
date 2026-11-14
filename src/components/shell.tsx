@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRight, Menu, X, MessageCircle, ArrowRight } from "lucide-react";
-import { whatsapp } from "@/lib/supabase";
+import { ArrowUpRight, Menu, X, Phone, ArrowRight } from "lucide-react";
+import { business, whatsapp } from "@/lib/supabase";
+import { WhatsAppIcon } from "./whatsapp-icon";
 export function Logo() {
   return (
     <Link href="/" className="brand" aria-label="Varnikha Properties home">
@@ -48,9 +49,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <>
       <div className="topbar">
         <span>BUILDING TRUST. CREATING FUTURES.</span>
-        <span>
-          Rooted in trust. Across India. <span className="gold">↗</span>
-        </span>
+        <a className="topbar-phone" href={`tel:${business.phone}`}>
+          <Phone size={13} /> {business.phone.replace(/^\+91/, "")}{" "}
+          <span>· Let’s talk property</span>
+        </a>
       </div>
       <header>
         <div className="nav-wrap">
@@ -68,6 +70,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 key={href}
                 href={href}
                 className={path === href ? "active" : ""}
+                aria-current={path === href ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {label}
@@ -97,6 +100,20 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <br />
               Personal connections. New beginnings.
             </p>
+            <div className="footer-contact">
+              <a href={`tel:${business.phone}`}>
+                <Phone size={16} />
+                {business.phone.replace(/^\+91/, "")}
+              </a>
+              <a
+                href={whatsapp(
+                  "Hello Varnikha Properties, I would like to discuss a property.",
+                )}
+              >
+                <WhatsAppIcon size={20} />
+                WhatsApp us
+              </a>
+            </div>
             <span className="footer-tag">
               BUILDING TRUST. CREATING FUTURES.
             </span>
@@ -141,7 +158,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         )}
         aria-label="Contact via WhatsApp"
       >
-        <MessageCircle size={23} />
+        <WhatsAppIcon size={29} />
       </a>
     </>
   );

@@ -1,3 +1,4 @@
+const baseURL = process.env.QA_BASE_URL || "http://127.0.0.1:3000";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({
@@ -9,7 +10,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
-await page.goto("http://127.0.0.1:3000/", { waitUntil: "networkidle" });
+await page.goto(baseURL + "/", { waitUntil: "networkidle" });
 await page.screenshot({ path: "qa-desktop.png", fullPage: true });
 assert.ok(
   await page
@@ -25,7 +26,7 @@ await page.locator(".property-card h3 a").count();
 await page.locator(".property-card h3").first().click();
 await page.waitForTimeout(700);
 assert.ok(await page.locator(".detail-title").count());
-await page.goto("http://127.0.0.1:3000/buy/");
+await page.goto(baseURL + "/buy/");
 await page.locator("[name=name]").fill("Example Buyer");
 await page.locator("[name=phone]").fill("9876543210");
 await page.locator("[name=location]").fill("Hyderabad");
@@ -36,7 +37,7 @@ assert.match(
   await page.locator(".form-message[role=alert]").innerText(),
   /nothing has been saved or sent/,
 );
-await page.goto("http://127.0.0.1:3000/sell/");
+await page.goto(baseURL + "/sell/");
 await page.locator("[name=name]").fill("Example Seller");
 await page.locator("[name=phone]").fill("9876543210");
 await page.getByRole("button", { name: "Continue" }).click();
@@ -55,16 +56,14 @@ for (const [name, value] of Object.entries({
 await page.locator("[name=type]").selectOption("Residential Plots");
 await page.getByRole("button", { name: "Continue" }).click();
 await page.locator("[name=consent]").check();
-await page
-  .locator("input[type=file]")
-  .setInputFiles({
-    name: "example.png",
-    mimeType: "image/png",
-    buffer: Buffer.from(
-      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZkAAAAASUVORK5CYII=",
-      "base64",
-    ),
-  });
+await page.locator("input[type=file]").setInputFiles({
+  name: "example.png",
+  mimeType: "image/png",
+  buffer: Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZkAAAAASUVORK5CYII=",
+    "base64",
+  ),
+});
 assert.equal(await page.locator(".upload-previews img").count(), 1);
 await page.getByRole("button", { name: "Submit for review" }).click();
 await page.locator(".form-message[role=alert]").waitFor();
@@ -72,7 +71,7 @@ assert.match(
   await page.locator(".form-message[role=alert]").innerText(),
   /nothing has been saved or sent/,
 );
-await page.goto("http://127.0.0.1:3000/contact/?kind=Site+Visit&id=VP-1001");
+await page.goto(baseURL + "/contact/?kind=Site+Visit&id=VP-1001");
 await page.waitForTimeout(400);
 assert.equal(await page.locator("[name=reference]").inputValue(), "VP-1001");
 await page.locator("[name=name]").fill("Example Visitor");
@@ -86,15 +85,22 @@ assert.match(
   await page.locator(".form-message[role=alert]").innerText(),
   /nothing has been saved or sent/,
 );
-await page.goto("http://127.0.0.1:3000/admin/");
+await page.goto(baseURL + "/admin/");
 assert.ok(
   await page.getByRole("heading", { name: "Admin setup required." }).count(),
 );
 await page.setViewportSize({ width: 390, height: 844 });
-await page.goto("http://127.0.0.1:3000/", { waitUntil: "networkidle" });
-for(let y=0;y<await page.evaluate(()=>document.body.scrollHeight);y+=700){await page.evaluate(y=>window.scrollTo(0,y),y);await page.waitForTimeout(120);}
+await page.goto(baseURL + "/", { waitUntil: "networkidle" });
+for (
+  let y = 0;
+  y < (await page.evaluate(() => document.body.scrollHeight));
+  y += 700
+) {
+  await page.evaluate((y) => window.scrollTo(0, y), y);
+  await page.waitForTimeout(120);
+}
 await page.waitForTimeout(600);
-await page.evaluate(()=>window.scrollTo(0,0));
+await page.evaluate(() => window.scrollTo(0, 0));
 await page.screenshot({ path: "qa-mobile.png", fullPage: true });
 assert.equal(
   await page.evaluate(

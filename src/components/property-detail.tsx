@@ -2,17 +2,12 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  MapPin,
-  Check,
-  Share2,
-  MessageCircle,
-  ArrowUpRight,
-} from "lucide-react";
+import { MapPin, Check, Share2, ArrowUpRight } from "lucide-react";
 import { properties, photo, money, type Property } from "@/lib/data";
 import { supabase, configured, whatsapp } from "@/lib/supabase";
 import { PropertyCard } from "./properties";
 import { EnquiryForm } from "./enquiry-form";
+import { WhatsAppIcon } from "./whatsapp-icon";
 export function PropertyDetail({ initialId }: { initialId?: string }) {
   const [p, setP] = useState<Property | null>(
     initialId ? properties.find((p) => p.id === initialId) || null : null,
@@ -155,7 +150,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
                 `Hello, I am interested in ${p.title} (${p.id}). Please share more details.`,
               )}
             >
-              <MessageCircle size={16} /> WhatsApp enquiry
+              <WhatsAppIcon size={19} /> WhatsApp enquiry
             </a>
             <Link
               className="button button-outline"

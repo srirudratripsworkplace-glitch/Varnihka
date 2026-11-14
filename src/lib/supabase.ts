@@ -10,9 +10,9 @@ export const supabase = configured
     )
   : null;
 export const business = {
-  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "",
+  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+917207887445",
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "",
-  whatsapp: process.env.NEXT_PUBLIC_BUSINESS_WHATSAPP || "",
+  whatsapp: process.env.NEXT_PUBLIC_BUSINESS_WHATSAPP || "917207887445",
 };
 export function whatsapp(message: string) {
   return business.whatsapp

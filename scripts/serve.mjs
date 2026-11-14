@@ -39,6 +39,8 @@ http
       res.end("Not found");
     }
   })
-  .listen(3000, "127.0.0.1", () =>
-    process.stdout.write("Local: http://127.0.0.1:3000\n"),
+  .listen(Number(process.env.PORT || 3000), "127.0.0.1", () =>
+    process.stdout.write(
+      `Local: http://127.0.0.1:${process.env.PORT || 3000}\n`,
+    ),
   );

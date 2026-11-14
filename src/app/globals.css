@@ -3792,3 +3792,28 @@ textarea::placeholder {
     gap: 3px;
   }
 }
+
+/* Keep featured homes in a native, swipeable row on phones. */
+@media (max-width: 700px) {
+  .featured-track {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: 16px;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding: 6px 0 16px;
+    scrollbar-width: thin;
+    scrollbar-color: #b8955c #eee9df;
+  }
+  .featured-track > .property-card {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .featured-track:focus-visible {
+    outline: 2px solid #b8955c;
+    outline-offset: 5px;
+  }
+}

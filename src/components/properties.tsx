@@ -128,7 +128,12 @@ export function Featured() {
       ) : error ? (
         <p role="alert">{error}</p>
       ) : data.length ? (
-        <div className="property-grid">
+        <div
+          className="property-grid featured-track"
+          role="region"
+          aria-label="Featured properties, scroll to explore"
+          tabIndex={0}
+        >
           {[...data]
             .sort((a, b) => Number(b.featured) - Number(a.featured))
             .slice(0, 3)

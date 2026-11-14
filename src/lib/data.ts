@@ -13,6 +13,8 @@ export type Property = {
   locality: string;
   city: string;
   state: string;
+  district?: string;
+  created_at?: string;
   type: string;
   price: number;
   area: number;

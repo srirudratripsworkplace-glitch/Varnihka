@@ -7,8 +7,8 @@ begin
  if not found then raise exception 'Submission not found'; end if;
  if s.review_status='Approved' then return s.property_id; end if;
  if s.review_status<>'Pending Review' then raise exception 'Submission is not pending'; end if;
- insert into public.properties(title,locality,city,state,type,price,area,unit,description,amenities,published)
- values(s.payload->>'title',s.payload->>'location',s.payload->>'city',s.payload->>'state',s.payload->>'type',(s.payload->>'price')::numeric,(s.payload->>'area')::numeric,s.payload->>'unit',s.payload->>'requirements',string_to_array(s.payload->>'amenities',','),false) returning id into new_id;
+ insert into public.properties(title,locality,city,state,district,type,price,area,unit,description,amenities,published)
+ values(s.payload->>'title',s.payload->>'location',s.payload->>'city',s.payload->>'state',coalesce(s.payload->>'district',''),s.payload->>'type',(s.payload->>'price')::numeric,(s.payload->>'area')::numeric,s.payload->>'unit',s.payload->>'requirements',string_to_array(s.payload->>'amenities',','),false) returning id into new_id;
  update public.seller_submissions set review_status='Approved',property_id=new_id where id=submission_id;
  return new_id;
 end $$;

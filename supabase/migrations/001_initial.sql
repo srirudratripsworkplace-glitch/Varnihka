@@ -7,7 +7,7 @@ grant execute on function public.is_admin() to anon,authenticated;
 create policy "Read own admin membership" on public.admin_profiles for select to authenticated using(user_id=auth.uid());
 create table public.properties(
  id text primary key default ('VP-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,12))),
- title text not null check(length(title) between 2 and 150), locality text not null, city text not null, state text not null,
+ title text not null check(length(title) between 2 and 150), locality text not null, city text not null, state text not null, district text not null default '',
  type text not null, price numeric not null check(price>0), area numeric not null check(area>0), unit text not null check(unit in ('sq ft','sq yd','cents','acres')),
  beds integer not null default 0 check(beds>=0), image text not null default '', description text not null default '', amenities text[] not null default '{}',
  featured boolean not null default false, status text not null default 'Available' check(status in ('Available','Sold')),

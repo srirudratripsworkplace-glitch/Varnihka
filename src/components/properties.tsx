@@ -155,9 +155,12 @@ export function Featured() {
         <p role="alert">{error}</p>
       ) : data.length ? (
         <div className="property-grid">
-          {data.slice(0, 3).map((p) => (
-            <PropertyCard key={p.id} p={p} />
-          ))}
+          {[...data]
+            .sort((a, b) => Number(b.featured) - Number(a.featured))
+            .slice(0, 3)
+            .map((p) => (
+              <PropertyCard key={p.id} p={p} />
+            ))}
         </div>
       ) : (
         <div className="empty">
@@ -192,7 +195,7 @@ export function Listings() {
     .filter(
       (p) =>
         (!location ||
-          `${p.locality} ${p.city} ${p.state}`
+          `${p.locality} ${p.city} ${p.district || ""} ${p.state}`
             .toLowerCase()
             .includes(location.toLowerCase())) &&
         (!type || p.type === type) &&
@@ -208,7 +211,8 @@ export function Listings() {
         ? a.price - b.price
         : sort === "high"
           ? b.price - a.price
-          : b.id.localeCompare(a.id),
+          : new Date(b.created_at || 0).getTime() -
+              new Date(a.created_at || 0).getTime() || b.id.localeCompare(a.id),
     );
   return (
     <section className="section listing-section">

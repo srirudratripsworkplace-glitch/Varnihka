@@ -158,6 +158,7 @@ export function Admin() {
       title: String(fd.get("title")),
       locality: String(fd.get("locality")),
       city: String(fd.get("city")),
+      district: String(fd.get("district") || ""),
       state: String(fd.get("state")),
       type: String(fd.get("type")),
       price: Number(fd.get("price")),
@@ -455,6 +456,10 @@ export function Admin() {
                   />
                 </label>
               </div>
+              <label>
+                District
+                <input name="district" defaultValue={editor.district} />
+              </label>
               <label>
                 Public cover photograph URL
                 <input

@@ -1,53 +1,60 @@
-"use client";
-import Image from "next/image";
-
+﻿"use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   ArrowLeft,
-  Upload,
-  CheckCircle2,
   ShieldCheck,
-  Info,
-  X,
+  Check,
+  ImagePlus,
 } from "lucide-react";
 import { categories } from "@/lib/data";
-import { supabase, configured } from "@/lib/supabase";
+import { enquiryMessage, whatsapp } from "@/lib/business";
 import { enquirySchema } from "@/lib/validation";
 import { Button } from "./ui/button";
+import { WhatsAppIcon } from "./whatsapp-icon";
 type Kind = "Buy" | "Sell" | "General" | "Site Visit";
+type FieldOptions = {
+  type?: string;
+  required?: boolean;
+  placeholder?: string;
+  min?: string;
+  pattern?: string;
+  maxLength?: number;
+};
 export function EnquiryForm({
   mode = "General",
   compact = false,
+  property,
 }: {
   mode?: Kind;
   compact?: boolean;
+  property?: { id: string; title: string };
 }) {
   const [kind, setKind] = useState<Kind>(mode);
   const [step, setStep] = useState(1);
-  const [files, setFiles] = useState<File[]>([]);
-  const [previews, setPreviews] = useState<string[]>([]);
   const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [refId, setRefId] = useState("");
+  const [handoff, setHandoff] = useState("");
+  const [review, setReview] = useState<Record<string, string>>({});
+  const [ready, setReady] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    if (q.get("kind") === "Site Visit") setKind("Site Visit");
-    if (form.current) {
-      const field = form.current.elements.namedItem(
-        "reference",
-      ) as HTMLInputElement | null;
-      if (field) field.value = q.get("id") || "";
-    }
-  }, [kind]);
+    setReady(true);
+    if (
+      new URLSearchParams(window.location.search).get("kind") === "Site Visit"
+    )
+      setKind("Site Visit");
+  }, []);
   useEffect(() => {
-    const urls = files.map((f) => URL.createObjectURL(f));
-    setPreviews(urls);
-    return () => urls.forEach(URL.revokeObjectURL);
-  }, [files]);
+    const field = form.current?.elements.namedItem(
+      "reference",
+    ) as HTMLInputElement | null;
+    if (field)
+      field.value =
+        property?.id ||
+        new URLSearchParams(window.location.search).get("id") ||
+        "";
+  }, [kind, property?.id, handoff]);
   function next() {
     if (!form.current) return;
     const active = Array.from(
@@ -58,14 +65,19 @@ export function EnquiryForm({
       ),
     );
     if (active.every((el) => el.reportValidity())) {
+      setReview(
+        Object.fromEntries(new FormData(form.current).entries()) as Record<
+          string,
+          string
+        >,
+      );
       setStep(step + 1);
       setMessage("");
     }
   }
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
+  function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setMessage("");
-    setSuccess(false);
     const fd = new FormData(e.currentTarget);
     fd.set("kind", kind);
     const result = enquirySchema.safeParse(Object.fromEntries(fd.entries()));
@@ -77,72 +89,55 @@ export function EnquiryForm({
       );
       return;
     }
-    if (!configured || !supabase) {
-      setMessage(
-        "Demo mode: your form has been validated, but nothing has been saved or sent. Live enquiries need the business Supabase connection.",
-      );
-      return;
-    }
-    setBusy(true);
-    try {
-      files.forEach((file) => fd.append("photos", file));
-      const { data, error } = await supabase.functions.invoke("submit", {
-        body: fd,
-      });
-      if (error) throw error;
-      if (!data?.reference) throw new Error("No acknowledgement received");
-      setRefId(data.reference);
-      setSuccess(true);
-      e.currentTarget?.reset();
-      setFiles([]);
-    } catch {
-      setMessage(
-        "Your submission could not be saved. Please try again. We have not confirmed receipt.",
-      );
-    } finally {
-      setBusy(false);
-    }
+    const url = whatsapp(enquiryMessage(result.data, property));
+    setHandoff(url);
+    window.open(url, "_blank", "noopener,noreferrer");
   }
-  if (success)
+  if (handoff)
     return (
-      <div className="success-panel" role="status">
-        <CheckCircle2 size={48} />
-        <h2>Thank you. Let’s take the next step.</h2>
+      <div className="success-panel whatsapp-handoff" role="status">
+        <span className="handoff-icon">
+          <WhatsAppIcon size={40} />
+        </span>
+        <span className="eyebrow">ONE MORE STEP</span>
+        <h2>Finish your enquiry in WhatsApp.</h2>
         <p>
-          Your{" "}
-          {kind === "Sell"
-            ? "property has been submitted for private review"
-            : "enquiry has been received"}
-          .
+          Your message is ready. Review the details and tap{" "}
+          <strong>Send</strong> in WhatsApp to contact Varnikha Properties.
         </p>
-        <strong>Reference: {refId}</strong>
-        <p>
-          {kind === "Sell"
-            ? "Your property is not public. Our team must review and approve it before publication."
-            : "Keep this reference for future conversations with our team."}
+        <a
+          className="button button-whatsapp"
+          href={handoff}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsAppIcon size={21} />
+          Open WhatsApp
+        </a>
+        {kind === "Sell" && (
+          <p className="photo-handoff-note">
+            <ImagePlus size={18} />
+            Attach property photos directly in your WhatsApp chat.
+          </p>
+        )}
+        <p className="muted">
+          This website has not saved or submitted your details to a database.
+          WhatsApp handles your message when you send it.
         </p>
-        <Button
+        <button
+          className="text-button"
           onClick={() => {
-            setSuccess(false);
+            setHandoff("");
             setStep(1);
+            setMessage("");
           }}
         >
-          Submit another enquiry
-        </Button>
+          Start a new enquiry
+          <ArrowRight size={15} />
+        </button>
       </div>
     );
-  const field = (
-    name: string,
-    label: string,
-    options: {
-      type?: string;
-      required?: boolean;
-      placeholder?: string;
-      min?: string;
-      pattern?: string;
-      maxLength?: number;
-    } = {},
-  ) => (
+  const field = (name: string, label: string, options: FieldOptions = {}) => (
     <label>
       {label}
       {options.required && " *"}
@@ -168,17 +163,22 @@ export function EnquiryForm({
         </h2>
         <p>
           {kind === "Sell"
-            ? "Share the details. We’ll help you take the next step."
-            : "A few details help us make your property journey personal."}
+            ? "Share a few details, then connect with us on WhatsApp."
+            : "Tell us your plans. Let’s continue the conversation on WhatsApp."}
         </p>
       </div>
-      {!configured && (
-        <div className="demo-note">
-          <Info size={16} /> Demo mode · Forms are validated, but no data is
-          saved or sent.
-        </div>
-      )}
-      <form ref={form} onSubmit={submit} noValidate={kind === "Sell"}>
+      <div className="whatsapp-form-note">
+        <WhatsAppIcon size={22} />
+        <span>
+          Direct to WhatsApp<span>No account needed. No website database.</span>
+        </span>
+      </div>
+      <form
+        ref={form}
+        onSubmit={submit}
+        autoComplete="off"
+        noValidate={kind === "Sell"}
+      >
         {mode === "General" && (
           <label>
             How can we help?
@@ -196,9 +196,16 @@ export function EnquiryForm({
             </select>
           </label>
         )}
+        {property && (
+          <div className="enquiry-property">
+            <span>ENQUIRING ABOUT</span>
+            <strong>{property.title}</strong>
+            <small>{property.id}</small>
+          </div>
+        )}
         {kind === "Sell" && (
           <div className="form-steps">
-            {["Your details", "Property details", "Photos & review"].map(
+            {["Your details", "Property details", "Review & WhatsApp"].map(
               (s, i) => (
                 <span
                   className={
@@ -206,7 +213,7 @@ export function EnquiryForm({
                   }
                   key={s}
                 >
-                  <i>{i + 1}</i>
+                  <i>{step > i + 1 ? <Check size={13} /> : i + 1}</i>
                   {s}
                 </span>
               ),
@@ -234,9 +241,9 @@ export function EnquiryForm({
             })}
             <label>
               Preferred contact
-              <select name="preference">
-                <option>Phone</option>
+              <select name="preference" defaultValue="WhatsApp">
                 <option>WhatsApp</option>
+                <option>Phone</option>
                 <option>Email</option>
               </select>
             </label>
@@ -260,7 +267,7 @@ export function EnquiryForm({
             </label>
             {field(
               "location",
-              kind === "Sell" ? "Public locality" : "Preferred location",
+              kind === "Sell" ? "Property locality" : "Preferred location",
               {
                 required: true,
                 placeholder: "City, locality, district or state",
@@ -278,11 +285,12 @@ export function EnquiryForm({
                 {field("state", "State", { required: true })}
               </div>
               <label>
-                Full property address (private) *
+                Full property address *
                 <textarea
                   name="address"
                   required
-                  placeholder="Shared only with authorized Varnikha administrators"
+                  placeholder="Included only in the WhatsApp message you choose to send"
+                  maxLength={600}
                 />
               </label>
               <div className="field-pair">
@@ -318,6 +326,7 @@ export function EnquiryForm({
                 Amenities
                 <input
                   name="amenities"
+                  maxLength={1000}
                   placeholder="Road access, water connection, parking…"
                 />
               </label>
@@ -357,7 +366,7 @@ export function EnquiryForm({
           {kind !== "Site Visit" &&
             kind !== "Sell" &&
             field("reference", "Property reference (optional)", {
-              placeholder: "If you have a particular property in mind",
+              placeholder: "If you have a property in mind",
             })}
           <label>
             {kind === "Sell"
@@ -374,76 +383,57 @@ export function EnquiryForm({
         <div data-step="3" hidden={kind === "Sell" && step !== 3}>
           {kind === "Sell" && (
             <>
-              <label className="upload-box">
-                <Upload size={27} />
-                <strong>Add property photographs</strong>
-                <span>Up to 8 JPEG, PNG or WebP images · 5 MB each</span>
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  multiple
-                  onChange={(e) => {
-                    const selected = Array.from(e.target.files || []);
-                    if (
-                      selected.length > 8 ||
-                      selected.some(
-                        (f) =>
-                          f.size > 5 * 1024 * 1024 ||
-                          !["image/jpeg", "image/png", "image/webp"].includes(
-                            f.type,
-                          ),
-                      )
-                    ) {
-                      setMessage(
-                        "Choose up to 8 JPEG, PNG or WebP files, each smaller than 5 MB.",
-                      );
-                      e.target.value = "";
-                      return;
-                    }
-                    setFiles(selected);
-                    setMessage("");
-                  }}
-                />
-              </label>
-              <div className="upload-previews">
-                {previews.map((url, i) => (
-                  <div key={url}>
-                    <Image
-                      width={85}
-                      height={70}
-                      src={url}
-                      alt={`Property photo ${i + 1}`}
-                    />
-                    <button
-                      type="button"
-                      aria-label={`Remove photo ${i + 1}`}
-                      onClick={() => setFiles(files.filter((_, n) => n !== i))}
-                    >
-                      <X size={13} />
-                    </button>
-                  </div>
-                ))}
+              <div className="submission-review">
+                <span className="eyebrow">YOUR PROPERTY AT A GLANCE</span>
+                <h3>{review.title}</h3>
+                <dl>
+                  {[
+                    ["Owner", review.name],
+                    ["Mobile", review.phone],
+                    [
+                      "Location",
+                      [review.location, review.city, review.state]
+                        .filter(Boolean)
+                        .join(", "),
+                    ],
+                    ["Area", `${review.area || ""} ${review.unit || ""}`],
+                    [
+                      "Expected price",
+                      Number(review.price) > 0
+                        ? "₹" + Number(review.price).toLocaleString("en-IN")
+                        : "",
+                    ],
+                  ].map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <div className="privacy-note">
-                <ShieldCheck size={23} />
-                <p>
-                  Your full address and contact details remain private. All
-                  submissions require administrator approval. Please do not
-                  upload ownership documents or other sensitive records.
-                </p>
+              <div className="photo-handoff-note">
+                <ImagePlus size={24} />
+                <div>
+                  <strong>Share photos in WhatsApp</strong>
+                  <p>
+                    After opening the chat, attach your property photos there.
+                    Nothing is uploaded through this website.
+                  </p>
+                </div>
               </div>
               <p className="muted">
-                Review your details using the Previous button before submitting.
+                Use Previous to check or change your details before continuing.
               </p>
             </>
           )}
           <label className="checkbox">
-            <input name="consent" type="checkbox" required />{" "}
+            <input name="consent" type="checkbox" required />
             <span>
-              I agree to be contacted by Varnikha Properties about this enquiry
-              and accept the <Link href="/privacy/">privacy policy</Link>.
+              I agree to share these details with Varnikha Properties through
+              WhatsApp and accept the{" "}
+              <Link href="/privacy/">privacy policy</Link>.
               {kind === "Sell" &&
-                " I confirm I am authorized to submit this property."}
+                " I confirm I am authorized to discuss this property."}
             </span>
           </label>
           <div className="honeypot" aria-hidden="true">
@@ -465,28 +455,33 @@ export function EnquiryForm({
               type="button"
               onClick={() => setStep(step - 1)}
             >
-              <ArrowLeft size={16} /> Previous
+              <ArrowLeft size={16} />
+              Previous
             </Button>
           )}
           {kind === "Sell" && step < 3 ? (
             <Button type="button" onClick={next}>
-              Continue <ArrowRight size={17} />
+              Continue
+              <ArrowRight size={17} />
             </Button>
           ) : (
-            <Button type="submit" disabled={busy}>
-              {busy
-                ? "Submitting…"
-                : kind === "Sell"
-                  ? "Submit for review"
-                  : "Send enquiry"}{" "}
-              <ArrowRight size={17} />
+            <Button className="button-whatsapp" type="submit" disabled={!ready}>
+              <WhatsAppIcon size={21} />
+              Continue in WhatsApp
             </Button>
           )}
         </div>
         <p className="form-footnote">
-          <ShieldCheck size={13} /> Your details are used only to respond to
-          your property enquiry.
+          <ShieldCheck size={14} />
+          You review and send the message in WhatsApp. Nothing is saved by this
+          website.
         </p>
+        <noscript>
+          <p>
+            Enable JavaScript to prepare your enquiry, or use the WhatsApp
+            contact button.
+          </p>
+        </noscript>
       </form>
     </div>
   );

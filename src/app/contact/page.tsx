@@ -1,6 +1,6 @@
 import { PageHeading } from "@/components/page-heading";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { business, whatsapp } from "@/lib/supabase";
+import { business, whatsapp } from "@/lib/business";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 export const metadata = { title: "Contact Us" };

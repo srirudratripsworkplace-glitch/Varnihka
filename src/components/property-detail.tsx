@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Check, Share2, ArrowUpRight } from "lucide-react";
 import { properties, photo, money, type Property } from "@/lib/data";
-import { supabase, configured, whatsapp } from "@/lib/supabase";
+import { whatsapp } from "@/lib/business";
 import { PropertyCard } from "./properties";
 import { EnquiryForm } from "./enquiry-form";
 import { WhatsAppIcon } from "./whatsapp-icon";
@@ -13,7 +13,6 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
     initialId ? properties.find((p) => p.id === initialId) || null : null,
   );
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [images, setImages] = useState<string[]>([]);
   const [active, setActive] = useState(0);
   const [shared, setShared] = useState("");
@@ -24,41 +23,15 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
       setLoading(false);
       return;
     }
-    if (!supabase) {
-      const item = properties.find((p) => p.id === id) || null;
-      setP(item);
-      if (item)
-        setImages([
-          item.image,
-          photo("photo-1600210492486-724fe5c67fb0"),
-          photo("photo-1600607687939-ce8a6c25118c"),
-        ]);
-      setLoading(false);
-      return;
-    }
-    Promise.all([
-      supabase
-        .from("properties")
-        .select("*")
-        .eq("id", id)
-        .eq("published", true)
-        .maybeSingle(),
-      supabase
-        .from("property_images")
-        .select("url")
-        .eq("property_id", id)
-        .order("position"),
-    ]).then(([a, b]) => {
-      if (a.error)
-        setError("We could not load this property. Please try again.");
-      else {
-        setP(a.data);
-        setImages(
-          [a.data?.image, ...(b.data || []).map((x) => x.url)].filter(Boolean),
-        );
-      }
-      setLoading(false);
-    });
+    const item = properties.find((p) => p.id === id) || null;
+    setP(item);
+    if (item)
+      setImages([
+        item.image,
+        photo("photo-1600210492486-724fe5c67fb0"),
+        photo("photo-1600607687939-ce8a6c25118c"),
+      ]);
+    setLoading(false);
   }, [initialId]);
   useEffect(() => {
     if (p) document.title = `${p.title} | Varnikha Properties`;
@@ -76,12 +49,6 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
     }
   }
   if (loading) return <div className="section">Loading property details…</div>;
-  if (error)
-    return (
-      <div className="section" role="alert">
-        {error}
-      </div>
-    );
   if (!p)
     return (
       <div className="section empty">
@@ -99,7 +66,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
       </div>
       {p.demo && (
         <div className="demo-note">
-          DEMO PROPERTY · Illustrative images and details. This is not a
+          PROPERTY INSPIRATION · Illustrative images and details. This is not a
           verified listing or an offer for sale. Gallery images are visual
           examples.
         </div>
@@ -128,7 +95,8 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
       <div className="detail-layout">
         <div>
           <span className="eyebrow">
-            {p.type.toUpperCase()} · {p.id} · {p.status.toUpperCase()}
+            {p.type.toUpperCase()} · {p.id} ·{" "}
+            {p.demo ? "EXPLORE OPTIONS" : p.status.toUpperCase()}
           </span>
           <h1 className="detail-title">{p.title}</h1>
           <p className="location">
@@ -189,9 +157,13 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
             Explore the locality on Google Maps <ArrowUpRight size={16} />
           </a>
         </div>
-        <EnquiryForm mode="Buy" compact />
+        <EnquiryForm
+          mode="Buy"
+          compact
+          property={{ id: p.id, title: p.title }}
+        />
       </div>
-      {!configured && (
+      {
         <div style={{ marginTop: 65 }}>
           <div className="section-heading">
             <h2>More possibilities.</h2>
@@ -208,7 +180,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
               ))}
           </div>
         </div>
-      )}
+      }
     </section>
   );
 }

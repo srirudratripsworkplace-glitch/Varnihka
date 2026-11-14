@@ -23,14 +23,14 @@ export default function Page() {
           </p>
           <ol className="selling-steps">
             <li>Tell us about your property</li>
-            <li>Our team reviews your submission</li>
-            <li>Approved properties can be published</li>
-            <li>Connect with potential buyers</li>
+            <li>Review your details</li>
+            <li>Continue directly in WhatsApp</li>
+            <li>Attach photos and discuss the next step</li>
           </ol>
           <div className="aside-note">
-            Private by default.
+            Your property. Your conversation.
             <br />
-            <strong>Reviewed before publication.</strong>
+            <strong>Direct to WhatsApp.</strong>
           </div>
         </aside>
         <EnquiryForm mode="Sell" />

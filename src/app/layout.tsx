@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Shell } from "@/components/shell";
+import { SavedPropertiesProvider } from "@/components/saved-properties";
+import { basePath } from "@/lib/business";
 import "./globals.css";
 export const metadata: Metadata = {
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${basePath}/favicon.svg` },
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ||
       "https://varnikha-properties.dewy-bell-8210.chatgpt.site",
@@ -25,7 +27,9 @@ export default function RootLayout({
         <a className="skip-link" href="#content">
           Skip to content
         </a>
-        <Shell>{children}</Shell>
+        <SavedPropertiesProvider>
+          <Shell>{children}</Shell>
+        </SavedPropertiesProvider>
       </body>
     </html>
   );

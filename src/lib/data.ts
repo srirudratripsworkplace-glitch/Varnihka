@@ -29,7 +29,7 @@ export type Property = {
 };
 export const photo = (id: string, w = 1000) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
-export const heroImage = photo("photo-1600607687920-4e2a09cf159d", 2400);
+export const heroImage = photo("photo-1600585154340-be6161a56a0c", 2400);
 export const properties: Property[] = [
   [
     "VP-1001",
@@ -164,7 +164,7 @@ export const properties: Property[] = [
   status: "Available",
   demo: true,
   description:
-    "An illustrative property created to help you explore the Varnikha experience. Thoughtfully located with space to make your own. Contact our team to discuss your requirements and discover real opportunities. This is a demo listing, not a verified property offered for sale.",
+    "An illustrative property created to help you explore the Varnikha experience. Thoughtfully located with space to make your own. Contact our team to discuss your requirements and discover real opportunities. This is property inspiration, not a verified property offered for sale.",
   amenities: [
     "Road access",
     "Well-connected locality",

@@ -51,7 +51,7 @@ export default function Home() {
       <section className="hero">
         <Image
           src={heroImage}
-          alt="Sunlit contemporary living and dining space opening to a terrace"
+          alt="Contemporary home surrounded by landscaped greenery and a peaceful outdoor terrace"
           fill
           priority
           sizes="100vw"
@@ -102,29 +102,31 @@ export default function Home() {
           03
         </div>
       </section>
-      <div className="search-container">
-        <SearchWidget />
-      </div>
-      <section className="trust-strip">
-        <span>
-          <ShieldCheck />
-          Guidance you can trust
-        </span>
-        <i />
-        <span>
-          <MapPin />
-          Possibilities across India
-        </span>
-        <i />
-        <span>
-          <Handshake />
-          Personal support, every step
-        </span>
-        <i />
-        <span>
-          <MessagesSquare />
-          Clear, honest conversations
-        </span>
+      <section className="discovery-band" aria-label="Find your property">
+        <div className="search-container">
+          <SearchWidget />
+        </div>
+        <section className="trust-strip">
+          <span>
+            <ShieldCheck />
+            Guidance you can trust
+          </span>
+          <i />
+          <span>
+            <MapPin />
+            Possibilities across India
+          </span>
+          <i />
+          <span>
+            <Handshake />
+            Personal support, every step
+          </span>
+          <i />
+          <span>
+            <MessagesSquare />
+            Clear, honest conversations
+          </span>
+        </section>
       </section>
       <section className="section featured-section">
         <div className="section-heading">
@@ -141,8 +143,8 @@ export default function Home() {
         </div>
         <Featured />
         <p className="collection-note">
-          Explore our demo collection · Illustrative properties, not verified
-          listings.
+          Explore property inspiration · Illustrative examples. Ask us about
+          current listings.
         </p>
       </section>
       <section className="category-section">

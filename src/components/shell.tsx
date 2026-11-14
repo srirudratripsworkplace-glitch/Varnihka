@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X, Phone, ArrowRight } from "lucide-react";
-import { business, whatsapp } from "@/lib/supabase";
+import { business, whatsapp } from "@/lib/business";
 import { WhatsAppIcon } from "./whatsapp-icon";
 export function Logo() {
   return (
@@ -129,7 +129,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Link href="/about/">Our story</Link>
             <Link href="/contact/">Get in touch</Link>
             <Link href="/privacy/">Privacy policy</Link>
-            <Link href="/admin/">Admin portal</Link>
           </div>
           <div className="footer-note">
             <h4>Your next chapter starts here.</h4>

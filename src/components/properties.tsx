@@ -13,41 +13,15 @@ import {
   X,
 } from "lucide-react";
 import { properties, categories, money, type Property } from "@/lib/data";
-import { supabase, configured } from "@/lib/supabase";
+import { basePath } from "@/lib/business";
+import { useSavedProperties } from "./saved-properties";
 export function useListings() {
-  const [data, setData] = useState<Property[]>(configured ? [] : properties);
-  const [loading, setLoading] = useState(configured);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    if (!supabase) return;
-    supabase
-      .from("properties")
-      .select("*")
-      .eq("published", true)
-      .then(({ data, error }) => {
-        if (error)
-          setError("Properties could not be loaded. Please try again later.");
-        else setData(data || []);
-        setLoading(false);
-      });
-  }, []);
-  return { data, loading, error };
+  return { data: properties, loading: false, error: "" };
 }
 export function PropertyCard({ p }: { p: Property }) {
-  const [saved, setSaved] = useState(false);
-  useEffect(() => {
-    setSaved(
-      JSON.parse(localStorage.getItem("vp-saved") || "[]").includes(p.id),
-    );
-  }, [p.id]);
-  function toggle() {
-    const ids: string[] = JSON.parse(localStorage.getItem("vp-saved") || "[]");
-    localStorage.setItem(
-      "vp-saved",
-      JSON.stringify(saved ? ids.filter((id) => id !== p.id) : [...ids, p.id]),
-    );
-    setSaved(!saved);
-  }
+  const { ids, toggle: toggleSaved } = useSavedProperties();
+  const saved = ids.includes(p.id);
+  const toggle = () => toggleSaved(p.id);
   return (
     <article className="property-card">
       <div className="card-image">
@@ -60,7 +34,7 @@ export function PropertyCard({ p }: { p: Property }) {
           />
         </Link>
         <span className="card-badge">
-          {p.demo ? "DEMO PROPERTY" : p.status}
+          {p.demo ? "PROPERTY INSPIRATION" : p.status}
         </span>
         <button
           className={`save ${saved ? "saved" : ""}`}
@@ -108,7 +82,7 @@ export function PropertyCard({ p }: { p: Property }) {
 }
 export function SearchWidget() {
   return (
-    <form className="search-widget" action="/properties/">
+    <form className="search-widget" action={`${basePath}/properties/`}>
       <div className="search-tab">
         Find your place <span>BUY</span>
       </div>
@@ -183,13 +157,12 @@ export function Listings() {
   const [unit, setUnit] = useState("sq ft");
   const [sort, setSort] = useState("newest");
   const [savedOnly, setSavedOnly] = useState(false);
-  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const { ids: savedIds } = useSavedProperties();
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     setLocation(q.get("location") || "");
     setType(q.get("type") || "");
     setMax(q.get("max") || "");
-    setSavedIds(JSON.parse(localStorage.getItem("vp-saved") || "[]"));
   }, []);
   const filtered = data
     .filter(
@@ -217,9 +190,8 @@ export function Listings() {
   return (
     <section className="section listing-section">
       <div className="demo-note">
-        {configured
-          ? "Browse published properties. Enquire for current availability."
-          : "DEMO COLLECTION · Illustrative listings only. Prices and availability are examples."}
+        Property inspiration · Photography, locations and prices are
+        illustrative. Message us for current opportunities.
       </div>
       <div className="filter-layout">
         <aside className="filters">
@@ -306,13 +278,10 @@ export function Listings() {
               type="checkbox"
               checked={savedOnly}
               onChange={(e) => {
-                setSavedIds(
-                  JSON.parse(localStorage.getItem("vp-saved") || "[]"),
-                );
                 setSavedOnly(e.target.checked);
               }}
             />{" "}
-            Saved properties only
+            Shortlisted this visit
           </label>
           <button
             className="text-button"

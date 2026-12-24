@@ -4,7 +4,10 @@ import { money } from "@/lib/data";
 import type { Metadata } from "next";
 export const dynamicParams = false;
 export async function generateStaticParams() {
-  return (await buildListings()).map((p) => ({ id: p.id }));
+  const currentBuildListings = await buildListings();
+  return currentBuildListings.length
+    ? currentBuildListings.map((p) => ({ id: p.id }))
+    : [{ id: "__property-details-require-api-routing__" }];
 }
 export async function generateMetadata({
   params,

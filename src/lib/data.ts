@@ -1,11 +1,11 @@
 export const categories = [
-  "Residential Plots",
+  "Residential Land",
   "Agricultural Land",
-  "Open Land",
+  "Open Plots",
   "Independent Houses",
-  "Villas",
-  "Flats & Apartments",
+  "Apartments",
   "Commercial Properties",
+  "Other",
 ];
 export type Property = {
   id: string;
@@ -26,6 +26,7 @@ export type Property = {
   description: string;
   amenities: string[];
   demo?: boolean;
+  builder?: { name: string; company: string; tagline?: string; description?: string; website?: string; logo?: string };
 };
 export const photo = (id: string, w = 1000) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
@@ -173,9 +174,18 @@ export const properties: Property[] = [
   ],
 }));
 export function money(n: number) {
+  const rupee = String.fromCharCode(8377);
+  return n >= 10000000
+    ? `${rupee}${(n / 10000000).toFixed(2).replace(/0$/, "")} Cr`
+    : n >= 100000
+      ? `${rupee}${(n / 100000).toFixed(0)} Lac`
+      : `${rupee}${n.toLocaleString("en-IN")}`;
+}
+function legacyMoney(n: number) {
   return n >= 10000000
     ? `₹${(n / 10000000).toFixed(2).replace(/0$/, "")} Cr`
     : n >= 100000
       ? `₹${(n / 100000).toFixed(0)} Lac`
       : `₹${n.toLocaleString("en-IN")}`;
 }
+void legacyMoney;

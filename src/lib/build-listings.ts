@@ -1,4 +1,5 @@
-import { properties, type Property } from "./data";
+import type { Property } from "./data";
 export async function buildListings(): Promise<Property[]> {
-  return properties;
+  // The static build cannot read live Hostinger inventory; property data stays in MySQL.
+  return [];
 }

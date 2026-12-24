@@ -1,8 +1,8 @@
-import { PageHeading } from "@/components/page-heading";
-import { EnquiryForm } from "@/components/enquiry-form";
-export const metadata = { title: "Sell Your Property" };
+import { BuilderWorkspaceRedesigned } from "@/components/builder-workspace-redesigned";
+export const metadata = { title: "Builder Portal | Varnika Properties" };
 export default function Page() {
-  return (
+  return <BuilderWorkspaceRedesigned />;
+  /* return (
     <>
       <PageHeading
         label="Sell your property"
@@ -36,5 +36,5 @@ export default function Page() {
         <EnquiryForm mode="Sell" />
       </section>
     </>
-  );
+  ); */
 }

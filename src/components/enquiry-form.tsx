@@ -11,6 +11,8 @@ import {
 import { categories } from "@/lib/data";
 import { enquiryMessage, whatsapp } from "@/lib/business";
 import { enquirySchema } from "@/lib/validation";
+import { apiUrl } from "@/lib/business";
+import { useBusinessSettings } from "@/lib/use-business-settings";
 import { Button } from "./ui/button";
 import { WhatsAppIcon } from "./whatsapp-icon";
 type Kind = "Buy" | "Sell" | "General" | "Site Visit";
@@ -37,6 +39,8 @@ export function EnquiryForm({
   const [handoff, setHandoff] = useState("");
   const [review, setReview] = useState<Record<string, string>>({});
   const [ready, setReady] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const settings = useBusinessSettings();
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     setReady(true);
@@ -75,7 +79,7 @@ export function EnquiryForm({
       setMessage("");
     }
   }
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setMessage("");
     const fd = new FormData(e.currentTarget);
@@ -89,9 +93,32 @@ export function EnquiryForm({
       );
       return;
     }
-    const url = whatsapp(enquiryMessage(result.data, property));
-    setHandoff(url);
-    window.open(url, "_blank", "noopener,noreferrer");
+    setSubmitting(true);
+    try {
+      const response = await fetch(apiUrl("/enquiries"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...result.data,
+          customer_name: result.data.name,
+          enquiry_type: result.data.kind,
+          property_reference: property?.id || result.data.reference || "",
+          preferred_location: result.data.location,
+          message: JSON.stringify(result.data),
+        }),
+      });
+      let payload: { error?: string };
+      try { payload = await response.json(); }
+      catch { throw new Error("The enquiry service is not available yet."); }
+      if (!response.ok) throw new Error(payload.error || "Could not save your enquiry. Please try again.");
+      const url = whatsapp(enquiryMessage(result.data, property), settings.whatsapp);
+      setHandoff(url);
+      window.open(url, "_blank", "noopener,noreferrer");
+    } catch (reason) {
+      setMessage(reason instanceof Error ? reason.message : "Could not save your enquiry. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
   if (handoff)
     return (
@@ -102,8 +129,8 @@ export function EnquiryForm({
         <span className="eyebrow">ONE MORE STEP</span>
         <h2>Finish your enquiry in WhatsApp.</h2>
         <p>
-          Your message is ready. Review the details and tap{" "}
-          <strong>Send</strong> in WhatsApp to contact Varnikha Properties.
+          Your enquiry has been saved. Review the message and tap{" "}
+          <strong>Send</strong> in WhatsApp to contact Varnika Properties.
         </p>
         <a
           className="button button-whatsapp"
@@ -121,8 +148,8 @@ export function EnquiryForm({
           </p>
         )}
         <p className="muted">
-          This website has not saved or submitted your details to a database.
-          WhatsApp handles your message when you send it.
+          Varnika Properties has received your enquiry. WhatsApp will open as an
+          optional way to continue the conversation.
         </p>
         <button
           className="text-button"
@@ -149,7 +176,7 @@ export function EnquiryForm({
     </label>
   );
   return (
-    <div className={`form-panel ${compact ? "compact" : ""}`}>
+    <div id="enquiry" className={`form-panel ${compact ? "compact" : ""}`}>
       <div className="form-title">
         <span className="eyebrow">
           {kind === "Sell"
@@ -170,7 +197,7 @@ export function EnquiryForm({
       <div className="whatsapp-form-note">
         <WhatsAppIcon size={22} />
         <span>
-          Direct to WhatsApp<span>No account needed. No website database.</span>
+          Database enquiry<span>Saved securely; WhatsApp is optional.</span>
         </span>
       </div>
       <form
@@ -429,8 +456,8 @@ export function EnquiryForm({
           <label className="checkbox">
             <input name="consent" type="checkbox" required />
             <span>
-              I agree to share these details with Varnikha Properties through
-              WhatsApp and accept the{" "}
+              I agree to share these details with Varnika Properties so the team
+              can respond to my enquiry, and accept the{" "}
               <Link href="/privacy/">privacy policy</Link>.
               {kind === "Sell" &&
                 " I confirm I am authorized to discuss this property."}
@@ -467,14 +494,13 @@ export function EnquiryForm({
           ) : (
             <Button className="button-whatsapp" type="submit" disabled={!ready}>
               <WhatsAppIcon size={21} />
-              Continue in WhatsApp
+              {submitting ? "Saving enquiry…" : "Send enquiry"}
             </Button>
           )}
         </div>
         <p className="form-footnote">
           <ShieldCheck size={14} />
-          You review and send the message in WhatsApp. Nothing is saved by this
-          website.
+          Your enquiry is stored for Varnika Properties to follow up.
         </p>
         <noscript>
           <p>

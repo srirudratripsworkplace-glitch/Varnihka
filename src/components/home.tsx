@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  ArrowRight,
   ShieldCheck,
   MapPin,
   Handshake,
@@ -16,9 +15,10 @@ import {
   Warehouse,
   Check,
   ChevronRight,
+  Building,
 } from "lucide-react";
-import { heroImage, photo, categories } from "@/lib/data";
-import { SearchWidget, Featured } from "./properties";
+import { photo, categories } from "@/lib/data";
+import { SearchWidget, Featured, Under99Properties, BuilderProjects } from "./properties";
 const categoryIcons = [
   LandPlot,
   Trees,
@@ -50,103 +50,71 @@ export default function Home() {
     <>
       <section className="hero">
         <Image
-          src={heroImage}
-          alt="Contemporary home surrounded by landscaped greenery and a peaceful outdoor terrace"
+          src={photo("photo-1600596542815-ffad4c1539a9", 2400)}
+          alt="Modern luxury villa with a landscaped garden"
           fill
           priority
           sizes="100vw"
           className="hero-photo"
         />
         <div className="hero-shade" />
-        <motion.div
-          className="hero-copy"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          <span className="eyebrow hero-eyebrow">
-            <i /> A PLACE FOR EVERY POSSIBILITY
-          </span>
-          <h1>
-            Your Property.
-            <br />
-            Our <em>Priority.</em>
-          </h1>
-          <p>
-            Discover exceptional plots, lands, homes and
-            <br className="desktop-break" /> investment opportunities with
-            Varnikha Properties.
-          </p>
-          <div className="hero-actions">
-            <Link href="/properties/" className="button button-gold">
-              Explore properties <ArrowUpRight size={18} />
-            </Link>
-            <Link className="hero-secondary" href="/sell/">
-              Sell your property <ArrowRight size={18} />
-            </Link>
-          </div>
-          <div className="hero-caption">
-            <span className="caption-line" />
-            Thoughtfully chosen. Personally guided.
-          </div>
+        <motion.div className="hero-copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+          <h1>Find Your Perfect<br />Project in Hyderabad</h1>
+          <p>Explore villas, apartments and open plots all in one place.</p>
         </motion.div>
-        <div className="hero-location">
-          <MapPin size={16} />
-          <span>
-            Spaces that inspire.<small>Possibilities across India.</small>
-          </span>
+        <div className="hero-search"><SearchWidget /></div>
+      </section>
+      <section className="trust-strip reference-trust" aria-label="Why choose Varnika">
+        <span><ShieldCheck /><b>100+ Projects<small>Across Hyderabad</small></b></span>
+        <span><Handshake /><b>Verified Listings<small>Trusted information</small></b></span>
+        <span><MapPin /><b>Easy Search<small>By Location &amp; Budget</small></b></span>
+        <span><MessagesSquare /><b>Expert Support<small>Always here</small></b></span>
+      </section>
+      <section className="reference-categories">
+        <div className="section-heading">
+          <div><span className="eyebrow">FIND YOUR KIND OF PLACE</span><h2>Explore by category</h2></div>
+          <Link className="link-arrow" href="/properties/">View all <ArrowUpRight size={17}/></Link>
         </div>
-        <div className="hero-index">
-          <span>01</span>
-          <i />
-          03
+        <div className="reference-category-grid">
+          {[
+            ["Villas", "Luxury living", "photo-1600596542815-ffad4c1539a9"],
+            ["Apartments", "Modern homes", "photo-1545324418-cc1a3fa10c00"],
+            ["Open Plots", "Build your future", "photo-1500382017468-9049fed747ef"],
+            ["Independent Houses", "Room to call your own", "photo-1600047509807-ba8f99d2cdde"],
+          ].map(([name, subtitle, image]) => <Link key={name} href={`/properties/?type=${encodeURIComponent(name)}`} className="reference-category" style={{backgroundImage:`linear-gradient(0deg,rgba(9,22,35,.78),transparent 70%),url(${photo(image,900)})`}}><Building size={20}/><span><strong>{name}</strong><small>{subtitle}</small></span><ArrowUpRight size={18}/></Link>)}
         </div>
       </section>
-      <section className="discovery-band" aria-label="Find your property">
-        <div className="search-container">
-          <SearchWidget />
+      <section className="expanded-category-section">
+        <div className="section-heading"><div><span className="eyebrow">YOUR VISION, YOUR SPACE</span><h2>Every kind of <em>possibility.</em></h2><p>Explore independent homes and spaces built for business.</p></div></div>
+        <div className="expanded-category-grid">
+          {[["Independent Houses", "A place that feels like your own", "photo-1600047509807-ba8f99d2cdde"], ["Commercial Properties", "The right address for what’s next", "photo-1486406146926-c627a92ad1ab"]].map(([title, subtitle, image]) => {
+            return <Link key={title} href={`/properties/?type=${encodeURIComponent(title)}`} className="expanded-category-card" style={{ backgroundImage: `linear-gradient(90deg,rgba(10,24,31,.82),rgba(10,24,31,.05)),url(${photo(image, 1100)})` }}><span>{title === "Independent Houses" ? <House size={22}/> : <Building2 size={22}/>} {title}</span><strong>{subtitle}</strong><i>Explore properties <ArrowUpRight size={17}/></i></Link>;
+          })}
         </div>
-        <section className="trust-strip">
-          <span>
-            <ShieldCheck />
-            Guidance you can trust
-          </span>
-          <i />
-          <span>
-            <MapPin />
-            Possibilities across India
-          </span>
-          <i />
-          <span>
-            <Handshake />
-            Personal support, every step
-          </span>
-          <i />
-          <span>
-            <MessagesSquare />
-            Clear, honest conversations
-          </span>
-        </section>
+      </section>
+      <section className="reference-locations">
+        <div className="section-heading"><div><span className="eyebrow">EXPLORE HYDERABAD</span><h2>Popular locations</h2></div></div>
+        <div className="location-pills">{["Kollur","Tellapur","Mokila","Kokapet","Ameenpur","Shankarpally","Patancheru","Maheshwaram"].map((place)=><Link key={place} href={`/properties/?location=${encodeURIComponent(place)}`}>{place}</Link>)}</div>
+      </section>
+      <section className="section under-99-home-section">
+        <div className="section-heading"><div><span className="eyebrow">SMARTER STARTS</span><h2>Projects under ₹99 lakhs</h2><p>Explore homes and plots within reach.</p></div><Link className="link-arrow" href="/under-99-lakhs/">View all <ArrowUpRight size={18}/></Link></div>
+        <Under99Properties compact />
       </section>
       <section className="section featured-section">
         <div className="section-heading">
-          <div>
-            <span className="eyebrow">EXCEPTIONAL SPACES. NEW BEGINNINGS.</span>
-            <h2>
-              Find a place that <em>feels right.</em>
-            </h2>
-            <p>A thoughtful selection of homes, land, and possibilities.</p>
-          </div>
-          <Link className="link-arrow" href="/properties/">
-            View all properties <ArrowUpRight size={18} />
-          </Link>
+          <div><span className="eyebrow">JUST ADDED TO VARNIKHA</span><h2>Recently added projects</h2><p>Explore the latest published listings.</p></div>
+          <Link className="link-arrow" href="/properties/">View all projects <ArrowUpRight size={18} /></Link>
         </div>
         <Featured />
-        <p className="collection-note">
-          Explore property inspiration · Illustrative examples. Ask us about
-          current listings.
-        </p>
       </section>
+      <BuilderProjects />
+      <section className="builder-cta"><div><span className="eyebrow">FOR BUILDERS &amp; DEVELOPERS</span><h2>Are you a builder or developer?</h2><p>Showcase your project to Hyderabad property buyers.</p></div><Link href="/sell/?view=register" className="button button-gold">List your project <ArrowUpRight size={17}/></Link></section>
+      {false && <section className="section">
+        <div className="section-heading">
+          <div><span className="eyebrow">THOUGHTFUL POSSIBILITIES</span><h2>Under ₹99 lakhs.</h2><p>Published listings refreshed from the property database.</p></div>
+          <Link className="link-arrow" href="/under-99-lakhs/">View all <ArrowUpRight size={18} /></Link>
+        </div>
+      </section>}
       <section className="category-section">
         <div className="section-heading">
           <div>
@@ -232,7 +200,7 @@ export default function Home() {
             ))}
           </div>
           <Link className="link-arrow" href="/about/">
-            Get to know Varnikha <ArrowUpRight size={18} />
+            Get to know Varnika <ArrowUpRight size={18} />
           </Link>
         </div>
       </section>

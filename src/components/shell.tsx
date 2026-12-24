@@ -3,11 +3,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X, Phone, ArrowRight } from "lucide-react";
-import { business, whatsapp } from "@/lib/business";
+import { whatsapp } from "@/lib/business";
 import { WhatsAppIcon } from "./whatsapp-icon";
+import { useBusinessSettings } from "@/lib/use-business-settings";
 export function Logo() {
   return (
-    <Link href="/" className="brand" aria-label="Varnikha Properties home">
+    <Link href="/" className="brand" aria-label="Landcart, Varnika Properties home">
       <span className="brand-mark">
         <svg viewBox="0 0 60 65" aria-hidden="true">
           <path
@@ -37,7 +38,7 @@ export function Logo() {
         </svg>
       </span>
       <span>
-        VARNIKHA<small>P R O P E R T I E S</small>
+        LANDCART<small>V A R N I K A  P R O P E R T I E S</small>
       </span>
     </Link>
   );
@@ -45,12 +46,13 @@ export function Logo() {
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const settings = useBusinessSettings();
   return (
     <>
       <div className="topbar">
         <span>BUILDING TRUST. CREATING FUTURES.</span>
-        <a className="topbar-phone" href={`tel:${business.phone}`}>
-          <Phone size={13} /> {business.phone.replace(/^\+91/, "")}{" "}
+        <a className="topbar-phone" href={`tel:${settings.phone}`}>
+          <Phone size={13} /> {settings.phone.replace(/^\+91/, "")}{" "}
           <span>· Let’s talk property</span>
         </a>
       </div>
@@ -61,8 +63,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
             {[
               ["/", "Home"],
               ["/properties/", "Properties"],
+              ["/under-99-lakhs/", "Under ₹99 lakhs"],
               ["/buy/", "Buy"],
-              ["/sell/", "Sell"],
+              ["/sell/", "For Developers"],
               ["/about/", "About Us"],
               ["/contact/", "Contact"],
             ].map(([href, label]) => (
@@ -76,10 +79,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 {label}
               </Link>
             ))}
+            <Link className="mobile-nav-access" href="/sell/?view=login" onClick={() => setOpen(false)}>Builder sign in <ArrowUpRight size={15}/></Link>
+            <Link className="mobile-nav-access" href="/admin/login/" onClick={() => setOpen(false)}>Admin sign in <ArrowUpRight size={15}/></Link>
           </nav>
-          <Link className="nav-cta" href="/sell/">
-            List your property <ArrowUpRight size={16} />
+          <Link className="nav-cta" href="/sell/?view=login">
+            Builder Login <ArrowUpRight size={16} />
           </Link>
+          <Link className="nav-cta admin-login-link" href="/admin/login/">Admin Login</Link>
           <button
             className="mobile-menu"
             onClick={() => setOpen(!open)}
@@ -101,13 +107,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
               Personal connections. New beginnings.
             </p>
             <div className="footer-contact">
-              <a href={`tel:${business.phone}`}>
+              <a href={`tel:${settings.phone}`}>
                 <Phone size={16} />
-                {business.phone.replace(/^\+91/, "")}
+                {settings.phone.replace(/^\+91/, "")}
               </a>
               <a
                 href={whatsapp(
-                  "Hello Varnikha Properties, I would like to discuss a property.",
+                  "Hello Varnika Properties, I would like to discuss a property.",
+                  settings.whatsapp,
                 )}
               >
                 <WhatsAppIcon size={20} />
@@ -125,7 +132,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Link href="/sell/">Sell your property</Link>
           </div>
           <div>
-            <h4>Varnikha</h4>
+            <h4>Varnika Properties</h4>
             <Link href="/about/">Our story</Link>
             <Link href="/contact/">Get in touch</Link>
             <Link href="/privacy/">Privacy policy</Link>
@@ -144,7 +151,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Varnikha Properties. All rights
+            © {new Date().getFullYear()} Varnika Properties. All rights
             reserved.
           </span>
           <span>India, with possibility.</span>
@@ -153,7 +160,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <a
         className="whatsapp"
         href={whatsapp(
-          "Hello Varnikha Properties, I would like to discuss a property.",
+          "Hello Varnika Properties, I would like to discuss a property.",
+          settings.whatsapp,
         )}
         aria-label="Contact via WhatsApp"
       >

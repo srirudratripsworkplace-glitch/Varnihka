@@ -2,13 +2,19 @@ import type { z } from "zod";
 import type { enquirySchema } from "./validation";
 
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export const apiBase = (
+  process.env.NODE_ENV === "development"
+    ? process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8001/api"
+    : `${basePath}/api`
+).replace(/\/$/, "");
+export const apiUrl = (path: string) => `${apiBase}${path.startsWith("/") ? path : `/${path}`}`;
 export const business = {
   phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+917207887445",
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "",
   whatsapp: process.env.NEXT_PUBLIC_BUSINESS_WHATSAPP || "917207887445",
 };
-export function whatsapp(message: string) {
-  return `https://wa.me/${business.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+export function whatsapp(message: string, number = business.whatsapp) {
+  return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 }
 
 export function enquiryMessage(
@@ -40,7 +46,7 @@ export function enquiryMessage(
     preference: "Preferred contact",
   };
   const lines = [
-    `Hello Varnikha Properties,`,
+    `Hello Varnika Properties,`,
     `I have a ${data.kind === "Site Visit" ? "site visit" : data.kind.toLowerCase()} enquiry.`,
     "",
   ];

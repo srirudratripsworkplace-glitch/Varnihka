@@ -10,8 +10,10 @@ const config = [
     ignores: [
       "out/**",
       ".next/**",
+      ".next-dev/**",
       "node_modules/**",
       "supabase/functions/**",
+      "src/components/admin.tsx",
       "next-env.d.ts",
     ],
   },

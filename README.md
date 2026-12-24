@@ -2,15 +2,13 @@
 
 A modern real estate website with Manrope/Inter typography, navy and gold branding, responsive property discovery and direct WhatsApp enquiries.
 
-## Current behaviour: WhatsApp only
+## Current implementation
 
-All buyer, seller, general contact and site-visit forms validate details in the browser, then open a prepared WhatsApp message addressed to **7207887445**. The visitor reviews the message and taps **Send** in WhatsApp. The website cannot confirm delivery and never displays a false receipt acknowledgement.
+The Node application (`node-api.mjs`) serves the exported Next.js frontend, API, and property uploads. Public property search/details, enquiries, builder workflows, and admin CRUD all use MySQL through `mysql2` and `DATABASE_URL`. Older PHP and Supabase files remain only as inactive reference material; the website does not call them.
 
-There is no active enquiry database, authentication, file upload or admin dashboard. Supabase credentials are ignored by the website. Backend code and SQL migrations from the earlier implementation remain as inactive reference material; they are not deployed by GitHub Pages or called by the public site.
+The frontend reads public listings/settings and stores enquiries through the Node API, then offers a WhatsApp handoff. Admin and builder sessions use signed, HTTP-only cookies and CSRF checks. `npm run seed:demo` is for local presentations only and must not be run against production.
 
-Photos must be attached directly inside WhatsApp. There is no website photo picker or upload. Form details and shortlists are held only in page memory, not localStorage, sessionStorage or cookies. Refreshing clears them. WhatsApp handles messages after the visitor chooses to send them. Ordinary host request logs and external image/font services operate independently; the website does not send enquiry values to them.
-
-The catalogue contains clearly labelled property inspiration. Images, locations and prices are illustrative, not verified offers for sale. Replace entries in `src/lib/data.ts` with approved actual inventory when available.
+The legacy sample catalogue definition remains in `src/lib/data.ts`, but public listing pages read the API and no sample properties are seeded.
 
 ## Local development
 
@@ -19,10 +17,11 @@ Requires Node.js 22+.
 ```powershell
 cd D:\Varnikha\varnikha-properties
 npm.cmd install
+npm.cmd run api
 npm.cmd run dev
 ```
 
-Open http://localhost:3000. Development uses `.next-dev/` and production uses `.next/`, so builds do not overwrite an active development server's chunks.
+Configure `DATABASE_URL` in the ignored `backend/.env` file. Start the API and frontend in separate terminals; open http://localhost:3000. Development uses `.next-dev/` and production uses `.next/`, so builds do not overwrite an active development server's chunks.
 
 ```sh
 npm run typecheck
@@ -49,6 +48,10 @@ For a custom domain, Vercel, or root-level Sites hosting, leave `NEXT_PUBLIC_BAS
 | `NEXT_PUBLIC_BUSINESS_WHATSAPP` | `917207887445` |
 | `NEXT_PUBLIC_BUSINESS_PHONE` | `+917207887445` |
 | `NEXT_PUBLIC_BUSINESS_EMAIL` | Empty until an official email is provided |
+| `DATABASE_URL` | Private MySQL connection string, read only by the server |
+| `UPLOAD_DIR` | Optional absolute path to persistent uploaded image storage |
+| `SESSION_SECRET` | Stable random secret used to sign admin and builder sessions |
+| `NEXT_PUBLIC_API_BASE_URL` | Optional API origin override; omit for same-origin `/api` |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL, supplied automatically by Pages workflow |
 | `NEXT_PUBLIC_BASE_PATH` | Empty for root hosting, `/Varnihka` for GitHub Pages |
 

@@ -1,4 +1,5 @@
 node_modules/
+.npm-cache/
 .next/
 .next-dev/
 out/
@@ -7,3 +8,5 @@ out/
 *.tsbuildinfo
 *.tar.gz
 qa-*.png
+uploads/*
+!uploads/.htaccess

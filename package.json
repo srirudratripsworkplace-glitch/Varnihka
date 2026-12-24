@@ -4,18 +4,26 @@
     "private": true,
     "scripts": {
         "dev": "next dev",
+        "api": "node node-api.mjs",
+        "prestart": "npm run db:migrate && npm run seed:admin-projects",
+        "start": "node node-api.mjs",
+        "db:migrate": "node scripts/migrate.mjs",
+        "seed:demo": "node scripts/seed-demo.mjs",
+        "seed:admin-projects": "node scripts/seed-admin-projects.mjs",
+        "admin:setup": "node scripts/set-admin-password.mjs",
         "build": "next build",
         "lint": "eslint .",
         "typecheck": "tsc --noEmit",
-        "test": "tsx --test tests/*.test.ts"
+        "test": "tsx --test tests/*.test.ts",
+        "test:api:local": "node scripts/smoke-local-api.mjs"
     },
     "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
-        "@supabase/supabase-js": "^2.57.0",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "framer-motion": "^12.23.0",
         "lucide-react": "^0.468.0",
+        "mysql2": "^3.24.6",
         "next": "^15.5.12",
         "react": "^19.1.0",
         "react-dom": "^19.1.0",

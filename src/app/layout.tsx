@@ -10,11 +10,11 @@ export const metadata: Metadata = {
       "https://varnikha-properties.dewy-bell-8210.chatgpt.site",
   ),
   title: {
-    default: "Varnikha Properties | Your Property. Our Priority.",
-    template: "%s | Varnikha Properties",
+    default: "Landcart | Varnika Properties",
+    template: "%s | Landcart — Varnika Properties",
   },
   description:
-    "Discover plots, lands, homes and investment opportunities across India. Thoughtful property guidance with Varnikha Properties.",
+    "Discover plots, land, homes and investment opportunities across India with Varnika Properties.",
 };
 export default function RootLayout({
   children,

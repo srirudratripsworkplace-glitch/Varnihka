@@ -3,38 +3,53 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Check, Share2, ArrowUpRight } from "lucide-react";
-import { properties, photo, money, type Property } from "@/lib/data";
-import { whatsapp } from "@/lib/business";
-import { PropertyCard } from "./properties";
+import { money, type Property } from "@/lib/data";
+import { apiUrl, whatsapp } from "@/lib/business";
+import { PropertyCard, useListings } from "./properties";
 import { EnquiryForm } from "./enquiry-form";
 import { WhatsAppIcon } from "./whatsapp-icon";
+import { useBusinessSettings } from "@/lib/use-business-settings";
 export function PropertyDetail({ initialId }: { initialId?: string }) {
-  const [p, setP] = useState<Property | null>(
-    initialId ? properties.find((p) => p.id === initialId) || null : null,
-  );
+  const [p, setP] = useState<Property | null>(null);
   const [loading, setLoading] = useState(true);
   const [images, setImages] = useState<string[]>([]);
   const [active, setActive] = useState(0);
   const [shared, setShared] = useState("");
+  const settings = useBusinessSettings();
+  const { data: related } = useListings({ limit: "4" });
   useEffect(() => {
-    const id =
-      initialId || new URLSearchParams(window.location.search).get("id");
+    const routeId = initialId === "__property-details-require-api-routing__"
+      ? decodeURIComponent(window.location.pathname.replace(/\/+$/, "").split("/").pop() || "")
+      : initialId;
+    const id = routeId || new URLSearchParams(window.location.search).get("id");
     if (!id) {
       setLoading(false);
       return;
     }
-    const item = properties.find((p) => p.id === id) || null;
-    setP(item);
-    if (item)
-      setImages([
-        item.image,
-        photo("photo-1600210492486-724fe5c67fb0"),
-        photo("photo-1600607687939-ce8a6c25118c"),
-      ]);
-    setLoading(false);
+    const controller = new AbortController();
+    fetch(apiUrl(`/properties/${encodeURIComponent(id)}`), { signal: controller.signal })
+      .then(async (response) => {
+        let payload: { data?: Record<string, unknown>; error?: string };
+        try { payload = await response.json(); }
+        catch { throw new Error("The property service is not available yet."); }
+        if (!response.ok) throw new Error(payload.error || "Property not found");
+        const row = payload.data as Record<string, unknown>;
+        const imageList = typeof row.images === "string" ? JSON.parse(row.images) : row.images;
+        const amenityList = typeof row.amenities === "string" ? JSON.parse(row.amenities) : row.amenities;
+        const item: Property = {
+          id: String(row.property_reference || row.id), title: String(row.title), locality: String(row.locality), city: String(row.city), state: String(row.state), district: String(row.district || ""),
+          created_at: String(row.created_at || ""), type: String(row.property_type), price: Number(row.price), area: Number(row.land_area || 0), unit: String(row.area_unit || ""), beds: Number(row.bedrooms || 0), image: String(row.image || "/property-placeholder.svg"), featured: Boolean(Number(row.is_featured)), status: row.status === "Published" ? "Available" : String(row.status), description: String(row.description || ""), amenities: Array.isArray(amenityList) ? amenityList.map(String) : [],
+          demo: String(row.launch_status || "").toLowerCase() === "demo",
+          builder: row.builder_company_name ? { name:String(row.builder_name||""),company:String(row.builder_company_name),tagline:String(row.builder_tagline||""),description:String(row.builder_description||""),website:String(row.builder_website_url||""),logo:String(row.builder_logo_path||"") } : undefined,
+        };
+        setP(item); setImages(Array.isArray(imageList) && imageList.length ? imageList.map(String) : [item.image]);
+      })
+      .catch((reason: Error) => { if (reason.name !== "AbortError") setP(null); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
   }, [initialId]);
   useEffect(() => {
-    if (p) document.title = `${p.title} | Varnikha Properties`;
+    if (p) document.title = `${p.title} | Landcart — Varnika Properties`;
   }, [p]);
   async function share() {
     try {
@@ -64,13 +79,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
         <Link href="/">Home</Link> / <Link href="/properties/">Properties</Link>{" "}
         / {p.id}
       </div>
-      {p.demo && (
-        <div className="demo-note">
-          PROPERTY INSPIRATION · Illustrative images and details. This is not a
-          verified listing or an offer for sale. Gallery images are visual
-          examples.
-        </div>
-      )}
+      {p.demo && <div className="demo-note">CLIENT PREVIEW · Sample property, pricing, availability and imagery for presentation only.</div>}
       <div className="detail-gallery">
         <Image
           src={images[active] || p.image}
@@ -96,7 +105,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
         <div>
           <span className="eyebrow">
             {p.type.toUpperCase()} · {p.id} ·{" "}
-            {p.demo ? "EXPLORE OPTIONS" : p.status.toUpperCase()}
+            {p.status.toUpperCase()}
           </span>
           <h1 className="detail-title">{p.title}</h1>
           <p className="location">
@@ -116,6 +125,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
               className="button button-gold"
               href={whatsapp(
                 `Hello, I am interested in ${p.title} (${p.id}). Please share more details.`,
+                settings.whatsapp,
               )}
             >
               <WhatsAppIcon size={19} /> WhatsApp enquiry
@@ -131,9 +141,10 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
             </button>
           </div>
           {shared && <p role="status">{shared}</p>}
-          <h3>About this property</h3>
+          <nav className="project-tabs" aria-label="Project details"><a href="#overview">Overview</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#builder">Builder details</a><a href="#faqs">FAQs</a></nav>
+          <h3 id="overview">About this property</h3>
           <p className="detail-description">{p.description}</p>
-          <h3>Features & amenities</h3>
+          <h3 id="amenities">Features & amenities</h3>
           <div className="detail-amenities">
             {p.amenities.map((a) => (
               <span key={a}>
@@ -142,7 +153,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
               </span>
             ))}
           </div>
-          <h3>Location & surroundings</h3>
+          <h3 id="location">Location & surroundings</h3>
           <p className="detail-description">
             Public location: {p.locality}, {p.city}. Ask our team about nearby
             landmarks, connectivity, and current site visit arrangements. Exact
@@ -156,6 +167,8 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
           >
             Explore the locality on Google Maps <ArrowUpRight size={16} />
           </a>
+          <h3 id="builder">Builder details</h3><div className="builder-profile-inline"><div className="builder-avatar">{p.builder?.company.slice(0,1)||"V"}</div><div><strong>{p.builder?.company||"Varnika Properties"}</strong><p>{p.builder?.tagline||"Project information and developer details"}</p><small>{p.builder?.name}{p.builder?.website?` · ${p.builder.website}`:""}</small></div></div><p className="detail-description">{p.builder?.description||"Contact Varnika Properties for verified project and developer information."}</p>
+          <h3 id="faqs">Frequently asked questions</h3><details className="project-faq"><summary>Can I arrange a site visit?</summary><p>Yes. Use the request site visit button and our team will coordinate a convenient time.</p></details><details className="project-faq"><summary>How do I get more project information?</summary><p>Send an enquiry and our team will share current availability and details.</p></details>
         </div>
         <EnquiryForm
           mode="Buy"
@@ -172,7 +185,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
             </Link>
           </div>
           <div className="property-grid">
-            {properties
+            {related
               .filter((x) => x.id !== p.id)
               .slice(0, 3)
               .map((x) => (

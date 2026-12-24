@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <>
       <PageHeading
-        label="About Varnikha"
+        label="About Varnika"
         title="Building trust. Creating futures."
         text="We believe every property journey deserves a personal approach."
       />
@@ -28,7 +28,7 @@ export default function Page() {
             <em>Human connections.</em>
           </h2>
           <p>
-            Varnikha Properties helps buyers, sellers, landowners, and property
+            Varnika Properties helps buyers, sellers, landowners, and property
             investors explore opportunities across India. Our scope spans
             residential plots, open and agricultural land, houses, villas,
             apartments, and commercial properties.

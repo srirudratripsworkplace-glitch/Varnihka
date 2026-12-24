@@ -1,5 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-// Archived backend components are deliberately disconnected in WhatsApp-only operation.
+// Kept as a compatibility shim for the archived admin module.
 export const configured = false;
-export const supabase: SupabaseClient | null = null;
+export const supabase = null;
 export { business, whatsapp } from "./business";

@@ -76,6 +76,7 @@ function propertyFilters(url) {
   const where=["p.status='Published'","p.review_status='Approved'","p.listing_purpose=?"], args=[url.searchParams.get("purpose")==="Sell"?"Sell":"Buy"];
   for (const key of ["state","district","city","locality"]) { const value=url.searchParams.get(key); if(value){where.push(`p.${key} LIKE ?`);args.push(`%${value}%`);} }
   const type=url.searchParams.get("property_type")||url.searchParams.get("type");if(type){where.push("p.property_type LIKE ?");args.push(`%${type}%`);}
+  if(url.searchParams.has("builder_projects"))where.push("p.builder_id IS NOT NULL");
   const loc=url.searchParams.get("location"); if(loc){where.push("(p.state LIKE ? OR p.district LIKE ? OR p.city LIKE ? OR p.locality LIKE ?)");args.push(...Array(4).fill(`%${loc}%`));}
   for(const [key,aliases,col,op] of [["min_price",[],"price",">="],["max_price",["max"],"price","<="],["min_area",[],"land_area",">="]]){const value=url.searchParams.get(key)||aliases.map(alias=>url.searchParams.get(alias)).find(Boolean);if(value&&Number.isFinite(Number(value))){where.push(`p.${col} ${op} ?`);args.push(Number(value));}}
   const minBedrooms=url.searchParams.get("min_bedrooms");if(minBedrooms&&Number.isFinite(Number(minBedrooms))){where.push("p.bedrooms >= ?");args.push(Number(minBedrooms));}

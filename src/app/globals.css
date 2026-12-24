@@ -237,6 +237,7 @@ nav a.active:after {
   object-fit: cover;
   object-position: center 57%;
 }
+.about-home-photo{position:absolute;inset:0;background-position:center;background-size:cover}
 .hero-shade {
   position: absolute;
   inset: 0;
@@ -3861,7 +3862,7 @@ header{position:sticky;top:0;height:78px;background:#fffffff2;backdrop-filter:bl
 .nav-wrap>.admin-login-link{background:#fff;color:#183044;border-color:#cdd5d5}
 .mobile-nav-access{display:none}
 .builder-auth-page{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.85fr);align-items:center;gap:7vw;min-height:calc(100vh - 170px);padding:75px max(7vw,calc((100vw - 1240px)/2));overflow:hidden;background:linear-gradient(125deg,#f4f0e7,#fff 65%)}
-.builder-auth-page:before{content:"";position:absolute;inset:0 46% 0 0;background:linear-gradient(90deg,#102536dc,#10253683),url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1500&q=85") center/cover;clip-path:polygon(0 0,100% 0,87% 100%,0 100%)}
+.builder-auth-page:before{content:"";position:absolute;inset:0 46% 0 0;background:linear-gradient(135deg,#102536,#17615d);clip-path:polygon(0 0,100% 0,87% 100%,0 100%)}
 .builder-auth-page>.admin-login{position:relative;grid-column:2;width:min(100%,510px);max-width:none;margin:0;padding:38px;border:1px solid #e8e4da;border-radius:22px;background:#fffffffa;box-shadow:0 24px 80px #071d2d1c}
 .builder-auth-page>.admin-login:before{content:"BUILDER PARTNER PORTAL";display:block;margin:0 0 12px;color:#947039;font-size:10px;font-weight:800;letter-spacing:2px}
 .builder-auth-page>.admin-login h1{font:800 34px/1.15 var(--heading);letter-spacing:-1.4px;color:#132b3d;margin:0 0 10px}
@@ -3872,13 +3873,13 @@ header{position:sticky;top:0;height:78px;background:#fffffff2;backdrop-filter:bl
 .builder-auth-page .admin-editor button{width:100%;border-radius:10px;background:#b58a43;color:white}
 .builder-auth-page>.admin-login>.button-outline{width:100%;border-radius:10px}
 .admin-auth-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#f6f7f5}
-.admin-auth-art{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10%;overflow:hidden;color:white;background:linear-gradient(130deg,#082c36f2,#0b4042d9 48%,#142c3ad9),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85") center/cover}
+.admin-auth-art{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10%;overflow:hidden;color:white;background:linear-gradient(130deg,#082c36,#0b4042 48%,#142c3a)}
 .admin-auth-art:after{content:"";position:absolute;width:480px;height:480px;right:-190px;bottom:-190px;border:1px solid #dfbd7450;border-radius:50%;box-shadow:0 0 0 45px #dfbd7410,0 0 0 90px #dfbd740b}
 .admin-auth-art .eyebrow{color:#e0bc70;letter-spacing:2.4px}
 .admin-auth-art h1{max-width:610px;margin:20px 0;font:800 clamp(42px,5vw,72px)/1.04 var(--heading);letter-spacing:-3px;color:white}
 .admin-auth-art>p{max-width:490px;color:#d9e2e0;font-size:16px;line-height:1.8}
 .auth-art-stat{display:grid;gap:5px;margin-top:46px;padding-left:17px;border-left:2px solid #c69a4f}.auth-art-stat strong{font-size:16px}.auth-art-stat span{color:#b9c9c8;font-size:12px}
-.admin-auth-art-image{position:absolute;right:11%;bottom:9%;width:190px;height:124px;border:5px solid #ffffff32;border-radius:14px;background:url("https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=600&q=80") center/cover;transform:rotate(5deg);box-shadow:0 22px 60px #07192180}
+.admin-auth-art-image{position:absolute;right:11%;bottom:9%;width:190px;height:124px;border:1px solid #ffffff32;border-radius:14px;background:linear-gradient(135deg,#17615d,#d1a55e);transform:rotate(5deg);box-shadow:0 22px 60px #07192180}
 .admin-auth-card{align-self:center;width:min(470px,calc(100% - 64px));margin:auto;padding:48px 42px;border:1px solid #e8e9e5;border-radius:22px;background:#fff;box-shadow:0 20px 60px #1c32410c}
 .admin-auth-card>.eyebrow{color:#997443;font-weight:800;letter-spacing:2px}
 .admin-auth-card h2{margin:13px 0 5px;font-size:34px;font-weight:800;letter-spacing:-1.5px}
@@ -3950,7 +3951,7 @@ body:has(.admin-shell) .topbar,body:has(.admin-shell) header:not(.admin-main-hea
 @media(max-width:800px){.builder-portal{grid-template-columns:1fr}.builder-portal-sidebar{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px 5%;gap:6px}.builder-portal-brand{padding:0 13px 0 0;flex:none;font-size:11px}.builder-portal-brand svg{width:24px}.builder-portal-brand small{display:none}.builder-portal-sidebar>button{flex:none;min-height:38px;padding:0 9px;font-size:10px}.builder-portal-sidebar .builder-portal-logout{margin:0;border:0;padding:0 9px}.builder-portal-main{padding:25px 5% 45px}.builder-dashboard-columns{grid-template-columns:1fr}.builder-auth-page{grid-template-columns:1fr;padding:48px 6%}.builder-auth-page:before{inset:0 0 0;clip-path:none}.builder-auth-copy{grid-column:1;max-width:620px;margin:10px 0 190px}.builder-auth-page>.admin-login{grid-column:1;margin:-170px auto 0}.builder-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.builder-portal-header{align-items:flex-start;flex-direction:column}.builder-portal-header h1{font-size:23px}.builder-portal-card{padding:15px}.builder-project-full-row{align-items:flex-start;flex-wrap:wrap}.builder-project-full-row>span{min-width:calc(100% - 70px)}.builder-project-full-row>.button{margin-left:68px}.admin-image-list>div{flex-wrap:wrap}.admin-image-list span{min-width:calc(100% - 80px)}}
 .section:has(> .admin-login){position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.85fr);align-items:center;gap:7vw;min-height:calc(100vh - 170px);padding:75px max(7vw,calc((100vw - 1240px)/2));overflow:hidden;background:linear-gradient(125deg,#f4f0e7,#fff 65%)}
-.section:has(> .admin-login):before{content:"";position:absolute;inset:0 46% 0 0;background:linear-gradient(90deg,#102536dc,#10253683),url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1500&q=85") center/cover;clip-path:polygon(0 0,100% 0,87% 100%,0 100%)}
+.section:has(> .admin-login):before{content:"";position:absolute;inset:0 46% 0 0;background:linear-gradient(135deg,#102536,#17615d);clip-path:polygon(0 0,100% 0,87% 100%,0 100%)}
 .section:has(> .admin-login):after{content:"Grow your property business with confidence.\A\A Build your profile. Share your projects. Reach the right buyers.";white-space:pre-line;position:absolute;left:8%;top:34%;width:34%;max-width:430px;color:#fff;font:700 clamp(24px,3vw,42px)/1.35 var(--heading);text-shadow:0 2px 18px #07192380}
 .section:has(> .admin-login)>.admin-login{position:relative;grid-column:2;width:min(100%,510px);max-width:none;margin:0;padding:38px;border:1px solid #e8e4da;border-radius:22px;background:#fffffffa;box-shadow:0 24px 80px #071d2d1c}
 .section:has(> .admin-login)>.admin-login:before{content:"BUILDER PARTNER PORTAL";display:block;margin:0 0 12px;color:#947039;font-size:10px;font-weight:800;letter-spacing:2px}

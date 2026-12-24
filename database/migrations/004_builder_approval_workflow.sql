@@ -10,7 +10,3 @@ ALTER TABLE properties
  ADD COLUMN review_notes VARCHAR(1000) NULL,
  ADD COLUMN reviewed_at DATETIME NULL,
  ADD INDEX idx_property_review(review_status,created_at);
-
--- Keep only the existing presentation account and its explicitly labeled demo listings public.
-UPDATE builders SET account_status='Approved' WHERE email='demo-builder@example.invalid';
-UPDATE properties SET review_status='Approved' WHERE launch_status='Demo';

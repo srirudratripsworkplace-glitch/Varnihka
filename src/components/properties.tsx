@@ -14,7 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { categories, money, type Property } from "@/lib/data";
+import { money, type Property } from "@/lib/data";
 import { apiUrl, basePath } from "@/lib/business";
 import { useMemo } from "react";
 import { useSavedProperties } from "./saved-properties";
@@ -184,7 +184,7 @@ export function Featured() {
 }
 export function PropertyCollections(){
   const {data,loading,error}=useListings({limit:"12"});
-  const groups=[["Villas","Private spaces, thoughtfully planned."],["Apartments","Comfortable homes with room to grow."],["Open Plots","Find the space to build your next chapter."]];
+  const groups=[...new Set(data.map((property)=>property.type))].map((type)=>[type,`Explore current ${type.toLowerCase()} listings.`]);
   if(loading)return <section className="home-collections"><p>Finding current properties…</p></section>;
   if(error)return <section className="home-collections"><p role="alert">{error}</p></section>;
   return <div className="home-collections">{groups.map(([type,description])=>{const items=data.filter((p)=>p.type.toLowerCase().includes(type.toLowerCase())).slice(0,3);return <section className="home-collection" key={type}><div className="section-heading"><div><span className="eyebrow">EXPLORE {type.toUpperCase()}</span><h2>{type}</h2><p>{description}</p></div><Link className="link-arrow" href={`/properties/?type=${encodeURIComponent(type)}`}>View all <ArrowUpRight size={16}/></Link></div>{items.length?<div className="property-grid">{items.map((p)=><PropertyCard key={p.id} p={p}/>)}</div>:<div className="empty">New {type.toLowerCase()} listings are coming soon.</div>}</section>;})}</div>;
@@ -223,6 +223,8 @@ export function Listings() {
   const [page, setPage] = useState(1);
   const filters = useMemo(() => ({ location, state, district, city, locality, purpose, property_type: type, min_price: min, max_price: max, min_bedrooms: beds, min_area: area, page: String(page), limit: "12" }), [location, state, district, city, locality, purpose, type, min, max, beds, area, page]);
   const { data, loading, error } = useListings(filters);
+  const { data: availableTypes } = useListings({ limit: "100" });
+  const propertyTypes = [...new Set(availableTypes.map((property) => property.type))];
   const { ids: savedIds } = useSavedProperties();
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -247,10 +249,6 @@ export function Listings() {
     );
   return (
     <section className="section listing-section">
-      <div className="demo-note">
-        Property inspiration · Photography, locations and prices are
-        illustrative. Message us for current opportunities.
-      </div>
       <div className="filter-layout">
         <aside className="filters">
           <h3>
@@ -273,8 +271,8 @@ export function Listings() {
             Property type
             <select value={type} onChange={(e) => setType(e.target.value)}>
               <option value="">All properties</option>
-              {categories.map((c) => (
-                <option key={c}>{c}</option>
+              {propertyTypes.map((propertyType) => (
+                <option key={propertyType}>{propertyType}</option>
               ))}
             </select>
           </label>

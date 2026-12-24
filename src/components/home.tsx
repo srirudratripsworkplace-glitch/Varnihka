@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -9,25 +8,13 @@ import {
   Handshake,
   MessagesSquare,
   LandPlot,
-  Trees,
   House,
   Building2,
-  Warehouse,
   Check,
   ChevronRight,
   Building,
 } from "lucide-react";
-import { photo, categories } from "@/lib/data";
-import { SearchWidget, Featured, Under99Properties, BuilderProjects } from "./properties";
-const categoryIcons = [
-  LandPlot,
-  Trees,
-  LandPlot,
-  House,
-  House,
-  Building2,
-  Warehouse,
-];
+import { SearchWidget, Featured, Under99Properties, BuilderProjects, useListings } from "./properties";
 export function ContactCTA() {
   return (
     <section className="contact-cta">
@@ -46,27 +33,24 @@ export function ContactCTA() {
   );
 }
 export default function Home() {
+  const { data: listings } = useListings({ limit: "100" });
+  const heroProperty = listings.find((item) => item.featured) || listings[0];
+  const categories = [...new Map(listings.map((item) => [item.type, item])).values()];
+  const locations = [...new Set(listings.map((item) => item.locality).filter(Boolean))].slice(0, 8);
   return (
     <>
       <section className="hero">
-        <Image
-          src={photo("photo-1600596542815-ffad4c1539a9", 2400)}
-          alt="Modern luxury villa with a landscaped garden"
-          fill
-          priority
-          sizes="100vw"
-          className="hero-photo"
-        />
+        {heroProperty?.image && <div className="hero-photo" role="img" aria-label={heroProperty.title} style={{ position: "absolute", inset: 0, backgroundImage: `url(${JSON.stringify(heroProperty.image)})`, backgroundSize: "cover", backgroundPosition: "center" }} />}
         <div className="hero-shade" />
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <h1>Find Your Perfect<br />Project in Hyderabad</h1>
-          <p>Explore villas, apartments and open plots all in one place.</p>
+          <h1>{heroProperty ? `Find your next project in ${heroProperty.city}` : "Find your next property"}</h1>
+          <p>{heroProperty ? `Explore ${heroProperty.type.toLowerCase()} and more in ${heroProperty.city}.` : "Published projects and property images added by the admin team will appear here."}</p>
         </motion.div>
         <div className="hero-search"><SearchWidget /></div>
       </section>
       <section className="trust-strip reference-trust" aria-label="Why choose Varnika">
-        <span><ShieldCheck /><b>100+ Projects<small>Across Hyderabad</small></b></span>
-        <span><Handshake /><b>Verified Listings<small>Trusted information</small></b></span>
+        <span><ShieldCheck /><b>Published projects<small>Added from admin</small></b></span>
+        <span><Handshake /><b>Admin managed<small>Current property information</small></b></span>
         <span><MapPin /><b>Easy Search<small>By Location &amp; Budget</small></b></span>
         <span><MessagesSquare /><b>Expert Support<small>Always here</small></b></span>
       </section>
@@ -76,25 +60,12 @@ export default function Home() {
           <Link className="link-arrow" href="/properties/">View all <ArrowUpRight size={17}/></Link>
         </div>
         <div className="reference-category-grid">
-          {[
-            ["Villas", "Luxury living", "photo-1600596542815-ffad4c1539a9"],
-            ["Apartments", "Modern homes", "photo-1545324418-cc1a3fa10c00"],
-            ["Open Plots", "Build your future", "photo-1500382017468-9049fed747ef"],
-            ["Independent Houses", "Room to call your own", "photo-1600047509807-ba8f99d2cdde"],
-          ].map(([name, subtitle, image]) => <Link key={name} href={`/properties/?type=${encodeURIComponent(name)}`} className="reference-category" style={{backgroundImage:`linear-gradient(0deg,rgba(9,22,35,.78),transparent 70%),url(${photo(image,900)})`}}><Building size={20}/><span><strong>{name}</strong><small>{subtitle}</small></span><ArrowUpRight size={18}/></Link>)}
-        </div>
-      </section>
-      <section className="expanded-category-section">
-        <div className="section-heading"><div><span className="eyebrow">YOUR VISION, YOUR SPACE</span><h2>Every kind of <em>possibility.</em></h2><p>Explore independent homes and spaces built for business.</p></div></div>
-        <div className="expanded-category-grid">
-          {[["Independent Houses", "A place that feels like your own", "photo-1600047509807-ba8f99d2cdde"], ["Commercial Properties", "The right address for what’s next", "photo-1486406146926-c627a92ad1ab"]].map(([title, subtitle, image]) => {
-            return <Link key={title} href={`/properties/?type=${encodeURIComponent(title)}`} className="expanded-category-card" style={{ backgroundImage: `linear-gradient(90deg,rgba(10,24,31,.82),rgba(10,24,31,.05)),url(${photo(image, 1100)})` }}><span>{title === "Independent Houses" ? <House size={22}/> : <Building2 size={22}/>} {title}</span><strong>{subtitle}</strong><i>Explore properties <ArrowUpRight size={17}/></i></Link>;
-          })}
+          {categories.map((property, index) => { const Icon = [Building, House, Building2, LandPlot][index % 4]; return <Link key={property.type} href={`/properties/?type=${encodeURIComponent(property.type)}`} className="reference-category" style={{backgroundImage:`linear-gradient(0deg,rgba(9,22,35,.78),transparent 70%),url(${JSON.stringify(property.image)})`}}><Icon size={20}/><span><strong>{property.type}</strong><small>{property.locality}, {property.city}</small></span><ArrowUpRight size={18}/></Link>; })}
         </div>
       </section>
       <section className="reference-locations">
-        <div className="section-heading"><div><span className="eyebrow">EXPLORE HYDERABAD</span><h2>Popular locations</h2></div></div>
-        <div className="location-pills">{["Kollur","Tellapur","Mokila","Kokapet","Ameenpur","Shankarpally","Patancheru","Maheshwaram"].map((place)=><Link key={place} href={`/properties/?location=${encodeURIComponent(place)}`}>{place}</Link>)}</div>
+        <div className="section-heading"><div><span className="eyebrow">EXPLORE BY LOCATION</span><h2>Popular locations</h2></div></div>
+        <div className="location-pills">{locations.map((place)=><Link key={place} href={`/properties/?location=${encodeURIComponent(place)}`}>{place}</Link>)}</div>
       </section>
       <section className="section under-99-home-section">
         <div className="section-heading"><div><span className="eyebrow">SMARTER STARTS</span><h2>Projects under ₹99 lakhs</h2><p>Explore homes and plots within reach.</p></div><Link className="link-arrow" href="/under-99-lakhs/">View all <ArrowUpRight size={18}/></Link></div>
@@ -130,12 +101,12 @@ export default function Home() {
           </p>
         </div>
         <div className="category-grid">
-          {categories.map((c, i) => {
-            const Icon = categoryIcons[i];
+          {categories.map((property, i) => {
+            const Icon = [LandPlot, House, Building2][i % 3];
             return (
-              <Link href={`/properties/?type=${encodeURIComponent(c)}`} key={c}>
+              <Link href={`/properties/?type=${encodeURIComponent(property.type)}`} key={property.type}>
                 <Icon size={29} strokeWidth={1.2} />
-                <span>{c}</span>
+                <span>{property.type}</span>
                 <ArrowUpRight size={15} />
               </Link>
             );
@@ -144,12 +115,7 @@ export default function Home() {
       </section>
       <section className="section about-home">
         <div className="about-visual">
-          <Image
-            src={photo("photo-1600210492486-724fe5c67fb0")}
-            alt="Refined living room with natural light and warm neutral textures"
-            fill
-            sizes="(max-width:700px) 100vw,50vw"
-          />
+          {heroProperty?.image && <div className="about-home-photo" role="img" aria-label={heroProperty.title} style={{ backgroundImage: `url(${JSON.stringify(heroProperty.image)})` }} />}
           <div className="image-seal">
             <ShieldCheck size={29} />
             <span>

@@ -5,11 +5,9 @@
     "scripts": {
         "dev": "next dev",
         "api": "node node-api.mjs",
-        "prestart": "npm run db:migrate && npm run seed:admin-projects",
+        "prestart": "npm run db:migrate",
         "start": "node node-api.mjs",
         "db:migrate": "node scripts/migrate.mjs",
-        "seed:demo": "node scripts/seed-demo.mjs",
-        "seed:admin-projects": "node scripts/seed-admin-projects.mjs",
         "admin:setup": "node scripts/set-admin-password.mjs",
         "build": "next build",
         "lint": "eslint .",

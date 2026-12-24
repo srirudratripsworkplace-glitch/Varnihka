@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { categories, type Property, money } from "@/lib/data";
+import { type Property, money } from "@/lib/data";
 import { Button } from "./ui/button";
 import { ShieldCheck, LogOut, Plus, Check, Trash2 } from "lucide-react";
 type Lead = {
@@ -359,7 +359,7 @@ export function Admin() {
         <>
           <Button
             onClick={() => {
-              setEditor({ unit: "sq ft", type: categories[0], beds: 0 });
+              setEditor({ unit: "sq ft", type: "", beds: 0 });
               setMessage("");
             }}
           >
@@ -397,11 +397,7 @@ export function Admin() {
                 </label>
                 <label>
                   Property type
-                  <select name="type" defaultValue={editor.type}>
-                    {categories.map((c) => (
-                      <option key={c}>{c}</option>
-                    ))}
-                  </select>
+                  <input name="type" defaultValue={editor.type} required maxLength={60} />
                 </label>
               </div>
               <div className="field-pair">

@@ -1,7 +1,6 @@
-import Image from "next/image";
 import { PageHeading } from "@/components/page-heading";
 import { ContactCTA } from "@/components/home";
-import { photo } from "@/lib/data";
+import { FeaturedPropertyVisual } from "@/components/featured-property-visual";
 export const metadata = { title: "About Us" };
 export default function Page() {
   return (
@@ -12,14 +11,7 @@ export default function Page() {
         text="We believe every property journey deserves a personal approach."
       />
       <section className="section about-home">
-        <div className="about-visual">
-          <Image
-            src={photo("photo-1600210492486-724fe5c67fb0")}
-            alt="Welcoming contemporary living space"
-            fill
-            sizes="50vw"
-          />
-        </div>
+        <FeaturedPropertyVisual />
         <div className="about-copy">
           <span className="eyebrow">OUR PURPOSE</span>
           <h2>

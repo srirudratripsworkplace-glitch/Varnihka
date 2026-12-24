@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
@@ -8,7 +8,7 @@ import {
   Check,
   ImagePlus,
 } from "lucide-react";
-import { categories } from "@/lib/data";
+import { useListings } from "./properties";
 import { enquiryMessage, whatsapp } from "@/lib/business";
 import { enquirySchema } from "@/lib/validation";
 import { apiUrl } from "@/lib/business";
@@ -41,6 +41,8 @@ export function EnquiryForm({
   const [ready, setReady] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const settings = useBusinessSettings();
+  const { data: availableProperties } = useListings({ limit: "100" });
+  const propertyTypes = [...new Set(availableProperties.map((item) => item.type))];
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     setReady(true);
@@ -287,8 +289,8 @@ export function EnquiryForm({
               Property type{kind === "Sell" && " *"}
               <select name="type" required={kind === "Sell"}>
                 <option value="">Select property type</option>
-                {categories.map((c) => (
-                  <option key={c}>{c}</option>
+                {propertyTypes.map((propertyType) => (
+                  <option key={propertyType}>{propertyType}</option>
                 ))}
               </select>
             </label>

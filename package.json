@@ -5,10 +5,10 @@
     "scripts": {
         "dev": "next dev",
         "api": "node node-api.mjs",
-        "prestart": "npm run db:migrate && npm run db:seed:demo",
+        "prestart": "npm run db:migrate && npm run db:remove-demo",
         "start": "node node-api.mjs",
         "db:migrate": "node scripts/migrate.mjs",
-        "db:seed:demo": "node scripts/seed-demo.mjs",
+        "db:remove-demo": "node scripts/remove-demo-properties.mjs",
         "admin:setup": "node scripts/set-admin-password.mjs",
         "build": "next build",
         "lint": "eslint .",

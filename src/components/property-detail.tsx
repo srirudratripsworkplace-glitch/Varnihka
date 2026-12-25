@@ -38,11 +38,11 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
         const amenityList = typeof row.amenities === "string" ? JSON.parse(row.amenities) : row.amenities;
         const item: Property = {
           id: String(row.property_reference || row.id), title: String(row.title), locality: String(row.locality), city: String(row.city), state: String(row.state), district: String(row.district || ""),
-          created_at: String(row.created_at || ""), type: String(row.property_type), price: Number(row.price), area: Number(row.land_area || 0), unit: String(row.area_unit || ""), beds: Number(row.bedrooms || 0), image: String(row.image || "/property-placeholder.svg"), featured: Boolean(Number(row.is_featured)), status: row.status === "Published" ? "Available" : String(row.status), description: String(row.description || ""), amenities: Array.isArray(amenityList) ? amenityList.map(String) : [],
+          created_at: String(row.created_at || ""), type: String(row.property_type), price: Number(row.price), area: Number(row.land_area || 0), unit: String(row.area_unit || ""), beds: Number(row.bedrooms || 0), image: String(row.image || ""), featured: Boolean(Number(row.is_featured)), status: row.status === "Published" ? "Available" : String(row.status), description: String(row.description || ""), amenities: Array.isArray(amenityList) ? amenityList.map(String) : [],
           demo: String(row.launch_status || "").toLowerCase() === "demo",
           builder: row.builder_company_name ? { name:String(row.builder_name||""),company:String(row.builder_company_name),tagline:String(row.builder_tagline||""),description:String(row.builder_description||""),website:String(row.builder_website_url||""),logo:String(row.builder_logo_path||"") } : undefined,
         };
-        setP(item); setImages(Array.isArray(imageList) && imageList.length ? imageList.map(String) : [item.image]);
+        setP(item); setImages(Array.isArray(imageList) && imageList.length ? imageList.map(String) : item.image ? [item.image] : []);
       })
       .catch((reason: Error) => { if (reason.name !== "AbortError") setP(null); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
@@ -81,14 +81,13 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
       </div>
       {p.demo && <div className="demo-note">CLIENT PREVIEW · Sample property, pricing, availability and imagery for presentation only.</div>}
       <div className="detail-gallery">
-        <Image
+        {(images[active] || p.image) && <Image
           src={images[active] || p.image}
           alt={`${p.title}, view ${active + 1}`}
           fill
           priority
           sizes="100vw"
-          onError={(event) => { event.currentTarget.src = "/property-placeholder.svg"; }}
-        />
+        />}
       </div>
       <div className="gallery-thumbs">
         {images.map((img, i) => (
@@ -98,7 +97,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
             className={active === i ? "selected" : ""}
             aria-label={`View image ${i + 1}`}
           >
-            <Image src={img} alt="" fill sizes="90px" onError={(event) => { event.currentTarget.src = "/property-placeholder.svg"; }} />
+            <Image src={img} alt="" fill sizes="90px" />
           </button>
         ))}
       </div>

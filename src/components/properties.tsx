@@ -35,33 +35,12 @@ export function useListings(filters: Record<string, string> = {}) {
         if (!response.ok) throw new Error(payload.error || "Could not load properties");
         return payload.data as Record<string, unknown>[];
       })
-      .catch(async (reason: Error) => {
-        if (reason.name === "AbortError") throw reason;
-        const response = await fetch(`${basePath}/demo-properties.json`, { signal: controller.signal });
-        if (!response.ok) throw reason;
-        const rows = await response.json() as Record<string, unknown>[];
-        const params = new URLSearchParams(query);
-        const includes = (key: string, value: unknown) => !params.get(key) || String(value ?? "").toLowerCase().includes(params.get(key)!.toLowerCase());
-        return rows.filter((row) => {
-          const price = Number(row.price || 0), bedrooms = Number(row.bedrooms || 0), area = Number(row.land_area || 0);
-          return (!params.get("featured") || Number(row.is_featured) === 1)
-            && (!params.get("builder_projects") || ["VP-DEMO-001", "VP-DEMO-002", "VP-DEMO-004", "VP-DEMO-007"].includes(String(row.property_reference)))
-            && (!params.get("under99") || price < 9900000)
-            && includes("property_type", row.property_type) && includes("type", row.property_type)
-            && includes("location", `${row.locality} ${row.city}`) && includes("locality", row.locality)
-            && includes("city", row.city) && includes("state", row.state) && includes("district", row.district)
-            && (!params.get("min_price") || price >= Number(params.get("min_price")))
-            && (!params.get("max_price") || price <= Number(params.get("max_price")))
-            && (!params.get("min_bedrooms") || bedrooms >= Number(params.get("min_bedrooms")))
-            && (!params.get("min_area") || area >= Number(params.get("min_area")));
-        });
-      })
       .then((rows) => setData(rows.map((row) => ({
         id: String(row.property_reference || row.id), title: String(row.title), locality: String(row.locality),
         city: String(row.city), state: String(row.state), district: String(row.district || ""),
         created_at: String(row.created_at || ""), type: String(row.property_type), price: Number(row.price),
         area: Number(row.land_area || 0), unit: String(row.area_unit || ""), beds: Number(row.bedrooms || 0),
-        image: String(row.image || "/property-placeholder.svg"), featured: Boolean(Number(row.is_featured)),
+        image: String(row.image || ""), featured: Boolean(Number(row.is_featured)),
         status: row.status === "Published" ? "Available" : String(row.status), description: String(row.description || ""),
         amenities: Array.isArray(row.amenities) ? row.amenities.map(String) : (() => { try { return JSON.parse(String(row.amenities || "[]")); } catch { return []; } })(),
         demo: String(row.launch_status || "").toLowerCase() === "demo",
@@ -74,21 +53,21 @@ export function useListings(filters: Record<string, string> = {}) {
 }
 export function PropertyCard({ p }: { p: Property }) {
   const { ids, toggle: toggleSaved } = useSavedProperties();
-  const [imageSrc, setImageSrc] = useState(p.image || "/property-placeholder.svg");
+  const [imageSrc, setImageSrc] = useState(p.image || "");
   const saved = ids.includes(p.id);
   const toggle = () => toggleSaved(p.id);
-  useEffect(() => setImageSrc(p.image || "/property-placeholder.svg"), [p.image]);
+  useEffect(() => setImageSrc(p.image || ""), [p.image]);
   return (
     <article className="property-card">
       <div className="card-image">
         <Link href={`/property/?id=${encodeURIComponent(p.id)}`}>
-          <Image
+          {imageSrc ? <Image
             src={imageSrc}
             alt={`${p.type} in ${p.locality}`}
             fill
             sizes="(max-width: 700px) 100vw, 33vw"
-            onError={() => setImageSrc("/property-placeholder.svg")}
-          />
+            onError={() => setImageSrc("")}
+          /> : <div className="card-image-empty" aria-label="No image uploaded for this property" />}
         </Link>
         <span className="card-badge">
           {p.demo ? "Demo project" : p.status}

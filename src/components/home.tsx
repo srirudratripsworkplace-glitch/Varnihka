@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        {heroProperty?.image && <div className="hero-photo" role="img" aria-label={heroProperty.title} style={{ position: "absolute", inset: 0, backgroundImage: `url(${JSON.stringify(heroProperty.image)})`, backgroundSize: "cover", backgroundPosition: "center" }} />}
+        <div className="hero-photo" role="img" aria-label="Varnika property community" style={{ position: "absolute", inset: 0, backgroundImage: "url('/home-hero.svg')", backgroundSize: "cover", backgroundPosition: "center" }} />
         <div className="hero-shade" />
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <h1>{heroProperty ? `Find your next project in ${heroProperty.city}` : "Find your next property"}</h1>
@@ -60,7 +60,7 @@ export default function Home() {
           <Link className="link-arrow" href="/properties/">View all <ArrowUpRight size={17}/></Link>
         </div>
         <div className="reference-category-grid">
-          {categories.map((property, index) => { const Icon = [Building, House, Building2, LandPlot][index % 4]; return <Link key={property.type} href={`/properties/?type=${encodeURIComponent(property.type)}`} className="reference-category" style={property.image ? {backgroundImage:`linear-gradient(0deg,rgba(9,22,35,.78),transparent 70%),url(${JSON.stringify(property.image)})`} : undefined}><Icon size={20}/><span><strong>{property.type}</strong><small>{property.locality}, {property.city}</small></span><ArrowUpRight size={18}/></Link>; })}
+          {categories.length ? categories.map((property, index) => { const Icon = [Building, House, Building2, LandPlot][index % 4]; return <Link key={property.type} href={`/properties/?type=${encodeURIComponent(property.type)}`} className="reference-category" style={property.image ? {backgroundImage:`linear-gradient(0deg,rgba(9,22,35,.78),transparent 70%),url(${JSON.stringify(property.image)})`} : undefined}><Icon size={20}/><span><strong>{property.type}</strong><small>{property.locality}, {property.city}</small></span><ArrowUpRight size={18}/></Link>; }) : <p className="empty">Property categories and photos will appear after projects are published in the admin panel.</p>}
         </div>
       </section>
       <section className="reference-locations">
@@ -115,7 +115,7 @@ export default function Home() {
       </section>
       <section className="section about-home">
         <div className="about-visual">
-          {heroProperty?.image && <div className="about-home-photo" role="img" aria-label={heroProperty.title} style={{ backgroundImage: `url(${JSON.stringify(heroProperty.image)})` }} />}
+          <div className="about-home-photo" role="img" aria-label="A home surrounded by a garden" style={{ backgroundImage: "url('/promise-visual.svg')" }} />
           <div className="image-seal">
             <ShieldCheck size={29} />
             <span>

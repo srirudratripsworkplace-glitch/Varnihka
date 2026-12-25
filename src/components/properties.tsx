@@ -74,17 +74,20 @@ export function useListings(filters: Record<string, string> = {}) {
 }
 export function PropertyCard({ p }: { p: Property }) {
   const { ids, toggle: toggleSaved } = useSavedProperties();
+  const [imageSrc, setImageSrc] = useState(p.image || "/property-placeholder.svg");
   const saved = ids.includes(p.id);
   const toggle = () => toggleSaved(p.id);
+  useEffect(() => setImageSrc(p.image || "/property-placeholder.svg"), [p.image]);
   return (
     <article className="property-card">
       <div className="card-image">
         <Link href={`/property/?id=${encodeURIComponent(p.id)}`}>
           <Image
-            src={p.image}
+            src={imageSrc}
             alt={`${p.type} in ${p.locality}`}
             fill
             sizes="(max-width: 700px) 100vw, 33vw"
+            onError={() => setImageSrc("/property-placeholder.svg")}
           />
         </Link>
         <span className="card-badge">

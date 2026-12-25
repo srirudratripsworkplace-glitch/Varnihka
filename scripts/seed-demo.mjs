@@ -9,7 +9,15 @@ try {
   }
 } catch { /* Hostinger supplies production settings through its app environment. */ }
 
-const image = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=85`;
+const image = (type) => ({
+  Villas: "/demo-villa.svg",
+  Apartments: "/demo-apartment.svg",
+  "Open Plots": "/demo-land.svg",
+  "Residential Land": "/demo-land.svg",
+  "Agricultural Land": "/demo-land.svg",
+  "Independent Houses": "/demo-house.svg",
+  "Commercial Properties": "/demo-commercial.svg",
+}[type] || "/property-placeholder.svg");
 const projects = [
   { type: "Villas", title: "Willow Grove Villas", locality: "Kollur", price: 9200000, area: 200, unit: "sq yd", beds: 3, photo: "photo-1600596542815-ffad4c1539a9", featured: 1, builder: true, amenities: ["Gated community", "Clubhouse", "Landscaped gardens", "24/7 security"] },
   { type: "Villas", title: "Mokila Garden Villas", locality: "Mokila", price: 14800000, area: 260, unit: "sq yd", beds: 4, photo: "photo-1600047509807-ba8f99d2cdde", featured: 0, builder: true, amenities: ["Private garden", "Community hall", "Solar-ready homes"] },
@@ -56,7 +64,8 @@ try {
       project.type, project.price, project.locality, project.area, project.unit, project.beds, project.beds ? 3 : 0, JSON.stringify(project.amenities), project.featured,
     ]);
     const propertyId = result.insertId || (await db.execute("SELECT id FROM properties WHERE property_reference=?", [reference]))[0][0].id;
-    const photoUrl = image(project.photo);
+    const photoUrl = image(project.type);
+    await db.execute("UPDATE property_images SET is_primary=0 WHERE property_id=?", [propertyId]);
     const [[existingImage]] = await db.execute("SELECT id FROM property_images WHERE property_id=? AND image_path=? LIMIT 1", [propertyId, photoUrl]);
     if (existingImage) {
       await db.execute("UPDATE property_images SET is_primary=1,display_order=0 WHERE id=?", [existingImage.id]);

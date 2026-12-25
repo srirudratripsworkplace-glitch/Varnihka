@@ -87,6 +87,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
           fill
           priority
           sizes="100vw"
+          onError={(event) => { event.currentTarget.src = "/property-placeholder.svg"; }}
         />
       </div>
       <div className="gallery-thumbs">
@@ -97,7 +98,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
             className={active === i ? "selected" : ""}
             aria-label={`View image ${i + 1}`}
           >
-            <Image src={img} alt="" fill sizes="90px" />
+            <Image src={img} alt="" fill sizes="90px" onError={(event) => { event.currentTarget.src = "/property-placeholder.svg"; }} />
           </button>
         ))}
       </div>

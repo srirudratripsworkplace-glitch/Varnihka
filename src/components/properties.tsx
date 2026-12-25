@@ -152,7 +152,7 @@ export function SearchWidget() {
   );
 }
 export function Featured() {
-  const { data, loading, error } = useListings({ newest: "1", limit: "3" });
+  const { data, loading, error } = useListings({ featured: "1", limit: "3" });
   return (
     <>
       {loading ? (
@@ -183,7 +183,7 @@ export function Featured() {
   );
 }
 export function PropertyCollections(){
-  const {data,loading,error}=useListings({limit:"12"});
+  const {data,loading,error}=useListings({limit:"100"});
   const groups=[...new Set(data.map((property)=>property.type))].map((type)=>[type,`Explore current ${type.toLowerCase()} listings.`]);
   if(loading)return <section className="home-collections"><p>Finding current properties…</p></section>;
   if(error)return <section className="home-collections"><p role="alert">{error}</p></section>;

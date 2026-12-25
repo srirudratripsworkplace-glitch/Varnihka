@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        {heroProperty?.image && <div className="hero-photo" role="img" aria-label={heroProperty.title} style={{ position: "absolute", inset: 0, backgroundImage: `url(${JSON.stringify(heroProperty.image)})`, backgroundSize: "cover", backgroundPosition: "center" }} />}
+        <div className="hero-photo" role="img" aria-label={heroProperty?.title || "Varnika property showcase"} style={{ position: "absolute", inset: 0, backgroundImage: `url(${JSON.stringify(heroProperty?.image || "/property-placeholder.svg")})`, backgroundSize: "cover", backgroundPosition: "center" }} />
         <div className="hero-shade" />
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <h1>{heroProperty ? `Find your next project in ${heroProperty.city}` : "Find your next property"}</h1>
@@ -115,7 +115,7 @@ export default function Home() {
       </section>
       <section className="section about-home">
         <div className="about-visual">
-          {heroProperty?.image && <div className="about-home-photo" role="img" aria-label={heroProperty.title} style={{ backgroundImage: `url(${JSON.stringify(heroProperty.image)})` }} />}
+          <div className="about-home-photo" role="img" aria-label={heroProperty?.title || "Varnika property showcase"} style={{ backgroundImage: `url(${JSON.stringify(heroProperty?.image || "/property-placeholder.svg")})` }} />
           <div className="image-seal">
             <ShieldCheck size={29} />
             <span>

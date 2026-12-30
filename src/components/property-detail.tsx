@@ -49,7 +49,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
     return () => controller.abort();
   }, [initialId]);
   useEffect(() => {
-    if (p) document.title = `${p.title} | Landcart — Varnika Properties`;
+    if (p) document.title = `${p.title} | LandKart — Varnika Properties`;
   }, [p]);
   async function share() {
     try {
@@ -74,7 +74,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
       </div>
     );
   return (
-    <section className="section">
+    <section className="section property-detail-page">
       <div className="breadcrumb">
         <Link href="/">Home</Link> / <Link href="/properties/">Properties</Link>{" "}
         / {p.id}
@@ -177,7 +177,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
         />
       </div>
       {
-        <div style={{ marginTop: 65 }}>
+        <div className="related-properties">
           <div className="section-heading">
             <h2>More possibilities.</h2>
             <Link className="link-arrow" href="/properties/">

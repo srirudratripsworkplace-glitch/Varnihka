@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "./whatsapp-icon";
 import { useBusinessSettings } from "@/lib/use-business-settings";
 export function Logo() {
   return (
-    <Link href="/" className="brand" aria-label="Landcart, Varnika Properties home">
+    <Link href="/" className="brand" aria-label="LandKart, Varnika Properties home">
       <span className="brand-mark">
         <svg viewBox="0 0 60 65" aria-hidden="true">
           <path
@@ -38,7 +38,7 @@ export function Logo() {
         </svg>
       </span>
       <span>
-        LANDCART<small>V A R N I K A  P R O P E R T I E S</small>
+        LandKart<small>V A R N I K A  P R O P E R T I E S</small>
       </span>
     </Link>
   );

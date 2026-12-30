@@ -4,7 +4,7 @@ import { apiUrl, business } from "./business";
 
 type BusinessSettings = typeof business & { name: string; address: string; websiteName: string };
 export function useBusinessSettings(): BusinessSettings {
-  const [settings, setSettings] = useState<BusinessSettings>({ ...business, name: "Varnika Properties", address: "", websiteName: "Landcart" });
+  const [settings, setSettings] = useState<BusinessSettings>({ ...business, name: "Varnika Properties", address: "", websiteName: "LandKart" });
   useEffect(() => {
     fetch(apiUrl("/settings"))
       .then((r) => r.ok ? r.json() : Promise.reject())

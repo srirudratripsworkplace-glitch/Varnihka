@@ -62,8 +62,12 @@ try {
   }
   if (!ready) throw new Error("Local API did not become ready.");
   const home = await fetch(origin);
+  const categoryPage = await fetch(`${origin}/properties?type=Apartments`);
+  const categoryApi = await fetch(`${origin}/api/properties?type=Apartments`);
   const detailRoute = await fetch(`${origin}/properties/a-property-reference/`);
   if (!home.ok || !(await home.text()).includes("VARNIKHA")) throw new Error("The Node server did not serve the exported homepage.");
+  if (!categoryPage.ok || !categoryPage.headers.get("content-type")?.includes("text/html")) throw new Error("Category navigation did not return the website page.");
+  if (!categoryApi.ok || !categoryApi.headers.get("content-type")?.includes("application/json")) throw new Error("Category API did not return JSON.");
   if (!detailRoute.ok || !(await detailRoute.text()).includes("__property-details-require-api-routing__")) throw new Error("Dynamic property pages were not routed to the exported detail shell.");
   console.log("Static homepage and dynamic property route: passed");
 

@@ -10,8 +10,8 @@ export const metadata: Metadata = {
       "https://varnikha-properties.dewy-bell-8210.chatgpt.site",
   ),
   title: {
-    default: "Landcart | Varnika Properties",
-    template: "%s | Landcart — Varnika Properties",
+    default: "LandKart | Varnika Properties",
+    template: "%s | LandKart — Varnika Properties",
   },
   description:
     "Discover plots, land, homes and investment opportunities across India with Varnika Properties.",

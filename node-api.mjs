@@ -102,6 +102,11 @@ const server=createServer(async(req,res)=>{
   if(req.method==="OPTIONS"){res.writeHead(204);return res.end();}
   const url=new URL(req.url||"/",`http://${req.headers.host||"localhost"}`), path=url.pathname.replace(/^\/api(?=\/|$)/,"")||"/";
   try{
+    // Website paths and API paths share an origin, but must never share routing.
+    if(!/^\/api(?:\/|$)/.test(url.pathname)&&!url.pathname.startsWith("/uploads/")){
+      if(await serveStatic(req,res,url.pathname))return;
+      return reply(res,404,{error:"Not found"});
+    }
     if(path==="/health"&&req.method==="GET"){await pool.query("SELECT 1");return reply(res,200,{data:{api:"ok",database:"connected"}});}
     if(path==="/csrf"&&req.method==="GET"){const csrfToken=randomBytes(24).toString("hex");setCookie(res,"csrf",csrfToken,{httpOnly:false});return reply(res,200,{csrfToken});}
     if(path.startsWith("/uploads/")){let decoded;try{decoded=decodeURIComponent(path.slice("/uploads/".length));}catch{return reply(res,404,{error:"Not found"});}const filename=basename(decoded);if(!filename||filename!==decoded)return reply(res,404,{error:"Not found"});const file=resolve(uploadDirectory,filename);try{const {stat}=await import("node:fs/promises");const info=await stat(file);res.writeHead(200,{"Content-Type":({".jpg":"image/jpeg",".png":"image/png",".webp":"image/webp"}[extname(filename)]||"application/octet-stream"),"Content-Length":info.size,"Cache-Control":"public, max-age=31536000, immutable"});return createReadStream(file).pipe(res);}catch{return reply(res,404,{error:"Not found"});}}

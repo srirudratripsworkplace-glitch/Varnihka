@@ -40,6 +40,7 @@ export function EnquiryForm({
   const [review, setReview] = useState<Record<string, string>>({});
   const [ready, setReady] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [showExtra, setShowExtra] = useState(false);
   const settings = useBusinessSettings();
   const { data: availableProperties } = useListings({ limit: "100" });
   const propertyTypes = [...new Set(availableProperties.map((item) => item.type))];
@@ -88,6 +89,7 @@ export function EnquiryForm({
     fd.set("kind", kind);
     const result = enquirySchema.safeParse(Object.fromEntries(fd.entries()));
     if (!result.success) {
+      setShowExtra(true);
       setMessage(
         result.error.issues
           .map((i) => `${i.path.join("")}: ${i.message}`)
@@ -205,6 +207,7 @@ export function EnquiryForm({
       <form
         ref={form}
         onSubmit={submit}
+        onInvalidCapture={() => setShowExtra(true)}
         autoComplete="off"
         noValidate={kind === "Sell"}
       >
@@ -263,6 +266,7 @@ export function EnquiryForm({
               placeholder: "10-digit Indian mobile number",
             })}
           </div>
+          <div className={`enquiry-extra ${!showExtra && kind !== "Sell" && kind !== "Site Visit" ? "is-collapsed" : ""}`}>
           <div className="field-pair">
             {field("email", "Email address", {
               type: "email",
@@ -277,6 +281,8 @@ export function EnquiryForm({
               </select>
             </label>
           </div>
+          </div>
+          {kind !== "Sell" && kind !== "Site Visit" && <button type="button" className="enquiry-extra-toggle" aria-expanded={showExtra} onClick={() => setShowExtra(!showExtra)}>{showExtra ? "− Hide optional details" : "+ Add optional details"}</button>}
         </div>
         <div data-step="2" hidden={kind === "Sell" && step !== 2}>
           {kind === "Sell" &&
@@ -361,6 +367,7 @@ export function EnquiryForm({
               </label>
             </>
           )}
+          <div className={`enquiry-extra ${!showExtra && kind !== "Sell" && kind !== "Site Visit" ? "is-collapsed" : ""}`}>
           {kind === "Buy" && (
             <>
               <div className="field-pair">
@@ -408,6 +415,7 @@ export function EnquiryForm({
               placeholder="Tell us a little more…"
             />
           </label>
+          </div>
         </div>
         <div data-step="3" hidden={kind === "Sell" && step !== 3}>
           {kind === "Sell" && (

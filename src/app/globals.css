@@ -4080,3 +4080,42 @@ body:has(.admin-shell) .topbar,body:has(.admin-shell) header:not(.admin-main-hea
   .related-properties .home-card-actions{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px}
   .related-properties .home-card-actions a{min-width:0;font-size:10px}
 }
+
+.site-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#102d35;color:#fff;animation:splash-fade 1.4s ease forwards}
+.splash-content{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.splash-mark{display:grid;place-items:center;width:64px;height:64px;border:1px solid #e8c987;border-radius:50%;color:#e8c987;font-size:43px;line-height:1}
+.splash-content strong{font:700 clamp(30px,8vw,42px)/1.15 var(--heading);letter-spacing:.04em}
+.splash-content>span:last-of-type{color:#e8c987;font-size:10px;font-weight:700;letter-spacing:.23em}
+.splash-content i{width:48px;height:2px;margin-top:15px;background:#e8c987;transform-origin:left;animation:splash-progress 1.1s ease both}
+@keyframes splash-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes splash-fade{0%,75%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.enquiry-extra-toggle{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .whatsapp{animation:whatsapp-bounce 2.4s ease-in-out infinite}
+  @keyframes whatsapp-bounce{0%,72%,100%{transform:translateY(0)}80%{transform:translateY(-9px)}88%{transform:translateY(0)}93%{transform:translateY(-4px)}}
+}
+@media (prefers-reduced-motion:reduce){.site-splash{animation-duration:.2s}.splash-content i{animation:none}}
+@media(max-width:700px){
+  .hero{background:#f6f4ee;padding:0 0 18px}
+  .hero-photo,.hero-shade{inset:0 0 auto;height:300px}
+  .hero-photo{background-position:68% center}
+  .hero-copy{z-index:1;min-height:300px;padding:43px 6% 55px}
+  .hero-search{width:90%;margin:-24px auto 0;z-index:2}
+  .hero-search .search-widget{box-shadow:0 12px 32px #17343824}
+  .under-99-home-section .property-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .under-99-home-section .property-card{min-width:0;border-radius:12px;box-shadow:0 6px 20px #163b3a0d}
+  .under-99-home-section .card-image{height:auto;aspect-ratio:1.25}
+  .under-99-home-section .card-badge,.under-99-home-section .featured-badge{padding:4px 5px;font-size:9px}
+  .under-99-home-section .save{width:28px;height:28px;right:8px;top:8px}
+  .under-99-home-section .card-body{padding:11px 10px 10px}
+  .under-99-home-section .card-top{align-items:flex-start;flex-direction:column;gap:3px;margin-bottom:7px}
+  .under-99-home-section .card-top>span{font-size:9px}
+  .under-99-home-section .card-top strong{font-size:13px}
+  .under-99-home-section .card-body h3{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+  .under-99-home-section .location{font-size:11px;line-height:1.35;margin-bottom:10px}
+  .under-99-home-section .card-bottom{gap:6px;flex-wrap:wrap;font-size:10px}
+  .under-99-home-section .home-card-actions{grid-template-columns:1fr;gap:6px;margin-top:8px}
+  .under-99-home-section .home-card-actions a{min-height:32px;font-size:10px}
+  .enquiry-extra.is-collapsed{display:none}
+  .enquiry-extra-toggle{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;margin:0 0 14px;padding:8px 12px;border:1px solid #d9e4df;border-radius:9px;background:#f4f8f5;color:#215d54;font-size:12px;font-weight:700;cursor:pointer}
+}

@@ -137,7 +137,7 @@ export function PropertyDetail({ initialId }: { initialId?: string }) {
               Request site visit <ArrowUpRight size={15} />
             </Link>
             <button className="button button-outline" onClick={share}>
-              <Share2 size={15} /> Share
+              <Share2 size={15} /> Share with your family
             </button>
           </div>
           {shared && <p role="status">{shared}</p>}

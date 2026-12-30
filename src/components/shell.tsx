@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X, Phone, ArrowRight } from "lucide-react";
 import { whatsapp } from "@/lib/business";
 import { WhatsAppIcon } from "./whatsapp-icon";
@@ -46,9 +46,16 @@ export function Logo() {
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
   const settings = useBusinessSettings();
+  useEffect(() => {
+    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 200 : 1400;
+    const timeout = window.setTimeout(() => setShowSplash(false), duration);
+    return () => window.clearTimeout(timeout);
+  }, []);
   return (
     <>
+      {showSplash && <div className="site-splash" role="status" aria-label="Loading LandKart"><div className="splash-content"><span className="splash-mark" aria-hidden="true">⌂</span><strong>LandKart</strong><span>VARNIKA PROPERTIES</span><i aria-hidden="true" /></div></div>}
       <div className="topbar">
         <span>BUILDING TRUST. CREATING FUTURES.</span>
         <a className="topbar-phone" href={`tel:${settings.phone}`}>

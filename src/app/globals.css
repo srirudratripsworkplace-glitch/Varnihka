@@ -3966,3 +3966,33 @@ body:has(.admin-shell) .topbar,body:has(.admin-shell) header:not(.admin-main-hea
 .home-collections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1440px;margin:0 auto;padding:0 5vw 52px}.home-collection{min-width:0;padding:20px;border:1px solid #e8e8e3;border-radius:17px;background:linear-gradient(180deg,#fff,#fbfaf7)}.home-collection .section-heading{align-items:flex-start;gap:10px;margin-bottom:14px}.home-collection .section-heading h2{margin:5px 0;font-size:23px;font-weight:800;letter-spacing:-.7px}.home-collection .section-heading p{margin:0;font-size:11px;line-height:1.55}.home-collection .link-arrow{font-size:10px;white-space:nowrap}.home-collection .property-grid{grid-template-columns:1fr}.home-collection .property-card{box-shadow:none}.home-collection .card-image{height:172px}.home-collection .card-body{padding:13px 12px 12px}.home-collection .card-body h3{font-size:15px}.home-collection .card-top strong{font-size:14px}.home-collection .card-bottom{padding-bottom:0}.home-collection .empty{padding:18px 0;font-size:12px}
 @media(max-width:1050px){.home-collections{grid-template-columns:1fr;max-width:700px}.home-collection .property-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.home-collection{padding:16px}.home-collection .property-grid{grid-template-columns:1fr}.home-collection .card-image{height:210px}}
+
+/* Original architectural imagery and layouts that grow with their content. */
+.hero{display:flex;flex-direction:column;height:auto;min-height:clamp(430px,38vw,540px)}
+.hero-photo{position:absolute;inset:0;background:url('/hero-community.webp') center 55% / cover no-repeat}
+.hero-copy{width:100%;flex:1;margin:0 auto;padding:clamp(48px,5vw,72px) 5% 34px}
+.hero-copy h1{max-width:850px;overflow-wrap:anywhere}
+.hero-search{position:relative;left:auto;bottom:auto;transform:none;flex:none;margin:0 auto;padding:0 0 18px}
+.about-home-photo{background-image:url('/promise-garden.webp');background-position:center 55%}
+.admin-auth-art{background:linear-gradient(120deg,rgba(5,31,36,.9),rgba(7,38,40,.62)),url('/portal-architecture.webp') center / cover no-repeat}
+.builder-auth-page:before{background:linear-gradient(120deg,rgba(5,31,36,.88),rgba(7,38,40,.62)),url('/portal-architecture.webp') center / cover no-repeat}
+@media(max-width:800px){
+  .admin-auth-page{background:linear-gradient(rgba(6,34,39,.77),rgba(6,34,39,.77)),url('/portal-architecture.webp') center / cover no-repeat}
+  .builder-auth-page{grid-template-columns:minmax(0,1fr);gap:24px}
+  .builder-auth-copy{min-width:0;margin:0;max-width:620px;overflow-wrap:anywhere}
+  .builder-auth-page>.admin-login{margin:0 auto}
+}
+@media(max-width:760px){
+  .hero{height:auto;min-height:510px}
+  .hero-photo{background-position:62% center}
+  .hero-copy{padding:48px 6% 32px}
+  .hero h1{font-size:clamp(32px,8vw,42px)}
+  .hero-search{width:90%;padding:0 0 20px}
+}
+@media(max-width:390px){
+  .hero{height:auto;min-height:560px}
+  .hero-search{width:92%}
+  .hero-search .search-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-search .search-fields label,.hero-search .search-fields label:first-child,.hero-search .search-fields label:nth-child(2),.hero-search .search-fields label:nth-child(3){grid-column:auto;grid-row:auto}
+  .hero-search .search-fields .button{width:100%}
+}

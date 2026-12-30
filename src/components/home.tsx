@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-photo" role="img" aria-label="Varnika property community" style={{ position: "absolute", inset: 0, backgroundImage: "url('/home-hero.svg')", backgroundSize: "cover", backgroundPosition: "center" }} />
+        <div className="hero-photo" role="img" aria-label="Homes in a landscaped community" />
         <div className="hero-shade" />
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <h1>{heroProperty ? `Find your next project in ${heroProperty.city}` : "Find your next property"}</h1>
@@ -115,7 +115,7 @@ export default function Home() {
       </section>
       <section className="section about-home">
         <div className="about-visual">
-          <div className="about-home-photo" role="img" aria-label="A home surrounded by a garden" style={{ backgroundImage: "url('/promise-visual.svg')" }} />
+          <div className="about-home-photo" role="img" aria-label="A home surrounded by a garden" />
           <div className="image-seal">
             <ShieldCheck size={29} />
             <span>

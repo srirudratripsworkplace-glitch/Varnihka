@@ -4105,6 +4105,7 @@ body:has(.admin-shell) .topbar,body:has(.admin-shell) header:not(.admin-main-hea
   .under-99-home-section .property-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .under-99-home-section .property-card{min-width:0;border-radius:12px;box-shadow:0 6px 20px #163b3a0d}
   .under-99-home-section .card-image{height:auto;aspect-ratio:1.25}
+  .under-99-home-section .card-image>a{position:absolute;inset:0;display:block}
   .under-99-home-section .card-badge,.under-99-home-section .featured-badge{padding:4px 5px;font-size:9px}
   .under-99-home-section .save{width:28px;height:28px;right:8px;top:8px}
   .under-99-home-section .card-body{padding:11px 10px 10px}

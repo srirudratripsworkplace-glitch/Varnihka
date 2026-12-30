@@ -4100,23 +4100,23 @@ body:has(.admin-shell) .topbar,body:has(.admin-shell) header:not(.admin-main-hea
   .hero-photo,.hero-shade{inset:0 0 auto;height:300px}
   .hero-photo{background-position:68% center}
   .hero-copy{z-index:1;min-height:300px;padding:43px 6% 55px}
-  .hero-search{width:90%;margin:-24px auto 0;z-index:2}
-  .hero-search .search-widget{box-shadow:0 12px 32px #17343824}
+  .hero-search{width:90%;margin:-38px auto 0;z-index:2}
+  .hero-search .search-widget{border:1px solid #e9e3d6;border-radius:15px;box-shadow:0 16px 38px #102d352b}
   .under-99-home-section .property-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .under-99-home-section .property-card{min-width:0;border-radius:12px;box-shadow:0 6px 20px #163b3a0d}
-  .under-99-home-section .card-image{height:auto;aspect-ratio:1.25}
+  .under-99-home-section .card-image{height:auto;aspect-ratio:1.5}
   .under-99-home-section .card-image>a{position:absolute;inset:0;display:block}
   .under-99-home-section .card-badge,.under-99-home-section .featured-badge{padding:4px 5px;font-size:9px}
   .under-99-home-section .save{width:28px;height:28px;right:8px;top:8px}
-  .under-99-home-section .card-body{padding:11px 10px 10px}
-  .under-99-home-section .card-top{align-items:flex-start;flex-direction:column;gap:3px;margin-bottom:7px}
+  .under-99-home-section .card-body{padding:9px 9px 9px}
+  .under-99-home-section .card-top{align-items:flex-start;flex-direction:column;gap:2px;margin-bottom:5px}
   .under-99-home-section .card-top>span{font-size:9px}
   .under-99-home-section .card-top strong{font-size:13px}
-  .under-99-home-section .card-body h3{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
-  .under-99-home-section .location{font-size:11px;line-height:1.35;margin-bottom:10px}
+  .under-99-home-section .card-body h3{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+  .under-99-home-section .location{font-size:10px;line-height:1.35;margin-bottom:7px}
   .under-99-home-section .card-bottom{gap:6px;flex-wrap:wrap;font-size:10px}
-  .under-99-home-section .home-card-actions{grid-template-columns:1fr;gap:6px;margin-top:8px}
-  .under-99-home-section .home-card-actions a{min-height:32px;font-size:10px}
+  .under-99-home-section .home-card-actions{grid-template-columns:1fr;gap:5px;margin-top:6px}
+  .under-99-home-section .home-card-actions a{min-height:29px;font-size:9px}
   .enquiry-extra.is-collapsed{display:none}
   .enquiry-extra-toggle{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;margin:0 0 14px;padding:8px 12px;border:1px solid #d9e4df;border-radius:9px;background:#f4f8f5;color:#215d54;font-size:12px;font-weight:700;cursor:pointer}
 }
